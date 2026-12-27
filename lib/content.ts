@@ -52,7 +52,7 @@ export const projects: Project[] = [
     description:
       "Configuration-driven platform that accelerated market onboarding for Walmart and Sam's Club allocation workflows.",
     metric: { value: "50%", label: "less engineering development time" },
-    tech: ["Java", "Spring Boot", "Spark", "Airflow"],
+    tech: ["Python", "Spark", "Airflow"],
     date: "2024–2026",
   },
   {
