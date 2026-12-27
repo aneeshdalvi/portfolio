@@ -98,6 +98,8 @@ export type ExperienceEntry = {
   // Shown in brackets after the name, e.g. when a company has renamed.
   orgNote?: string;
   logo: string;
+  // Used on the blue timeline when the normal logo would clash with it.
+  logoOnBlue?: string;
   period: string;
   summary: string;
 };
@@ -138,6 +140,7 @@ export const experience: ExperienceEntry[] = [
     org: "LTIMindtree",
     orgNote: "now LTM",
     logo: "/logos/ltm.svg",
+    logoOnBlue: "/logos/ltm-white.svg",
     period: "2016–2018",
     from: 2016,
     to: 2018,
