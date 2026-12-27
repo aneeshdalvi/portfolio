@@ -2,7 +2,6 @@ import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
 import { Career } from "@/components/sections/career";
-import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
@@ -13,7 +12,6 @@ export default function Home() {
         <Hero />
         <Projects />
         <Career />
-        <About />
       </main>
       <Contact />
     </>

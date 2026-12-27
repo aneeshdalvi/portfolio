@@ -6,7 +6,7 @@ export const profile = {
   role: "Staff Software Engineer",
   company: { name: "Walmart Global Tech", logo: "/logos/walmart.svg" },
   degrees: [
-    { name: "MS Software Engineering", logo: "/logos/asu.svg" },
+    { name: "MS Computer Software Engineering", logo: "/logos/asu.svg" },
     {
       name: "MBA Strategic & Marketing Management",
       logo: "/logos/cumberlands.svg",
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     metric: { value: "$750K", label: "saved every year" },
     scene: "parallel",
     tech: ["Spark", "GCP", "DataProc", "BigQuery"],
-    date: "2020–2024",
+    date: "2023–2024",
   },
   {
     name: "SLA Prediction & Data Quality",
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     metric: { value: "90%", label: "accuracy forecasting SLA misses" },
     scene: "forecast",
     tech: ["Python", "ARIMA", "Spark"],
-    date: "2020–2024",
+    date: "2020–2022",
   },
 ];
 

@@ -90,6 +90,10 @@
   h3 {
     text-wrap: balance;
   }
+  /* The page behind stays put while the About panel is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid currentColor;
@@ -145,6 +149,9 @@
    Everything is visible without these rules, so browsers that lack
    scroll-driven animations, print, and reduced motion get the finished page. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  .about-panel[open] {
+    animation: panel-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
   .intro-greeting {
     animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -233,7 +240,7 @@
       view-timeline: --hero-name;
     }
     /* The narrowest phones only have room for the initials. */
-    @media (min-width: 22.5rem) {
+    @media (min-width: 24.375rem) {
       .header-rest {
         animation: unfold linear both;
         animation-timeline: --hero-name;
@@ -305,6 +312,11 @@
 @keyframes word-gap {
   to {
     margin-left: 0.25em;
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(100%);
   }
 }
 @keyframes type-in {
