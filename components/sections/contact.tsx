@@ -56,7 +56,7 @@ export function Contact() {
 
         {!isConfigured && (
           <p className="mt-6 max-w-md rounded-lg border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
-            This form isn&apos;t wired up yet — Aneesh needs to create a form
+            This form isn&apos;t wired up yet. Aneesh needs to create a form
             at{" "}
             <a
               href="https://formspree.io"
@@ -115,7 +115,7 @@ export function Contact() {
 
           {status === "success" && (
             <p className="text-sm text-emerald-400">
-              Thanks — your message is on its way.
+              Thanks, your message is on its way.
             </p>
           )}
           {status === "error" && (
