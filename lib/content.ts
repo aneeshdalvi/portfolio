@@ -9,6 +9,8 @@ export const profile = {
   tagline:
     "I build data and AI platforms that help finance and supply-chain teams make faster, more reliable decisions at enterprise scale.",
   location: "Rogers, Arkansas",
+  // Shown in the hero and above the contact email. Set to "" to hide it.
+  availability: "Open to roles globally",
   email: "aneeshdalvi143@gmail.com",
   // TODO(aneesh): host your resume PDF somewhere public (Google Drive share
   // link, or commit it to /public) and put the URL here. The "View resume"

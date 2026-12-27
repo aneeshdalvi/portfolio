@@ -81,6 +81,15 @@ export function Hero() {
             >
               Get in touch
             </a>
+            {profile.availability && (
+              <p className="flex items-center gap-2.5 font-medium">
+                <span
+                  aria-hidden="true"
+                  className="size-2.5 rounded-full bg-study"
+                />
+                {profile.availability}
+              </p>
+            )}
           </div>
         </div>
       </div>
