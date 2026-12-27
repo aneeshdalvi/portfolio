@@ -1,3 +1,4 @@
+import { AboutPanel } from "@/components/about-panel";
 import { profile } from "@/lib/content";
 
 const navLinks = [
@@ -5,6 +6,9 @@ const navLinks = [
   { href: "#career", label: "Career" },
   { href: "#contact", label: "Contact" },
 ];
+
+const navLink =
+  "py-3 text-sm underline-offset-4 hover:text-primary hover:underline sm:text-[0.9375rem]";
 
 export function SiteHeader() {
   return (
@@ -29,12 +33,13 @@ export function SiteHeader() {
             ))}
           </span>
         </a>
-        <nav className="flex gap-5 sm:gap-8">
+        <nav className="flex gap-3 sm:gap-8">
+          <AboutPanel linkClassName={navLink} />
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="py-3 text-[0.9375rem] underline-offset-4 hover:text-primary hover:underline"
+              className={navLink}
             >
               {link.label}
             </a>

@@ -45,8 +45,8 @@ Most text (profile, projects, experience, education and skills) lives in [`lib/c
 
 ```
 app/                  Layout, page and global styles
-components/sections/  Hero, projects, career, about and contact
-components/           Demo, drawings, header and other pieces
+components/sections/  Hero, projects, career and contact
+components/           Demo, drawings, header, About panel and more
 lib/content.ts        Site content
 public/               Photo and logos
 ```
