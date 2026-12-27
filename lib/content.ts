@@ -50,28 +50,28 @@ export const projects: Project[] = [
     description:
       "Configuration-driven platform that cut engineering development time by 50% and accelerated market onboarding for Walmart and Sam's Club allocation workflows.",
     tech: ["Java", "Spring Boot", "Spark", "Airflow"],
-    date: "2024—2026",
+    date: "2024–2026",
   },
   {
     name: "DataGate",
     description:
       "End-to-end audit versioning system that improved traceability of financial source data and drove a 100% reduction in business-reported discrepancies.",
     tech: ["Spring Boot", "React", "BigQuery"],
-    date: "2024—2026",
+    date: "2024–2026",
   },
   {
     name: "Serverless Spark ETL Redesign",
     description:
-      "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration — $750K annual savings, 50% faster execution, and ~20 hours of daily pipeline runtime eliminated.",
+      "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration, delivering $750K in annual savings, 50% faster execution, and ~20 hours of daily pipeline runtime eliminated.",
     tech: ["Spark", "GCP", "DataProc", "BigQuery"],
-    date: "2020—2024",
+    date: "2020–2024",
   },
   {
     name: "SLA Prediction & Data Quality",
     description:
       "Two ML systems for pipeline reliability: a predictive model forecasting daily SLA misses at 90% accuracy, and an ARIMA-based detector surfacing outliers in daily sales data.",
     tech: ["Python", "ARIMA", "Spark"],
-    date: "2020—2024",
+    date: "2020–2024",
   },
 ];
 
@@ -86,28 +86,28 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Staff Software Engineer",
     org: "Walmart Global Tech",
-    period: "2026 — Present",
+    period: "2026–Present",
     summary:
       "Architecting a multi-agent AI allocation platform for finance teams, and scaling DataGate's file processing from 5 MB to 250 MB per file with streaming support.",
   },
   {
     role: "Senior Software Engineer",
     org: "Walmart Global Tech",
-    period: "2024 — 2026",
+    period: "2024–2026",
     summary:
       "Built Helix and DataGate, led the Allocation Engine migration onto Helix, and shipped reusable orchestration components and data APIs adopted by 50+ downstream teams.",
   },
   {
     role: "Data Engineer 3",
     org: "Walmart Global Tech",
-    period: "2020 — 2024",
+    period: "2020–2024",
     summary:
       "Delivered $750K in annual savings through a serverless Spark and GPU ETL redesign, migrated Global Finance workflows to GCP, and led two ML projects including SLA failure prediction at 90% accuracy.",
   },
   {
     role: "Software Engineer",
     org: "LTIMindtree",
-    period: "2016 — 2018",
+    period: "2016–2018",
     summary:
       "Built educational CRM web applications for a government client and delivered three proofs of concept for the CX Cloud team, including a text and voice chatbot integrated with Oracle Sales Cloud.",
   },
@@ -126,7 +126,7 @@ export const education: EducationEntry[] = [
     degree: "MBA",
     field: "Strategic Management & Marketing Management",
     institution: "University of the Cumberlands",
-    period: "2023 — 2026",
+    period: "2023–2026",
     // TODO(aneesh): the master resume said 4.0/4.0 but you flagged that as
     // wrong — add the correct GPA here, or leave it off entirely.
   },
@@ -134,14 +134,14 @@ export const education: EducationEntry[] = [
     degree: "M.S.",
     field: "Computer Software Engineering",
     institution: "Arizona State University",
-    period: "2018 — 2020",
+    period: "2018–2020",
     detail: "Ira A. Fulton Schools of Engineering · CGPA 3.91 / 4.0",
   },
   {
     degree: "B.E.",
     field: "Computer Engineering",
     institution: "University of Mumbai (VESIT)",
-    period: "2012 — 2016",
+    period: "2012–2016",
   },
 ];
 
@@ -167,4 +167,4 @@ export const skills = {
 };
 
 export const about =
-  "I'm a Staff Software Engineer at Walmart Global Tech, where I design data and AI platforms that process billions of records a day for global finance, supply chain, and business operations. Over eight years I've worked across ETL at scale, cloud migrations, and — most recently — agentic AI systems and self-healing data pipelines. The MBA is the other half of how I work: I frame architecture decisions through cost, risk, and speed, so engineering execution and business priorities stay part of the same conversation.";
+  "I'm a Staff Software Engineer at Walmart Global Tech, where I design data and AI platforms that process billions of records a day for global finance, supply chain, and business operations. Over eight years I've worked across ETL at scale, cloud migrations, and most recently agentic AI systems and self-healing data pipelines. The MBA is the other half of how I work: I frame architecture decisions through cost, risk, and speed, so engineering execution and business priorities stay part of the same conversation.";
