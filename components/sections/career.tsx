@@ -80,7 +80,7 @@ export function Career() {
             <div
               key={entry.period}
               style={place(3, entry.from, entry.to)}
-              className={`${block} bg-foreground text-background`}
+              className={`${block} bg-study text-white`}
             >
               <span className="font-semibold">{entry.degree}</span>
               <span>{entry.institution}</span>

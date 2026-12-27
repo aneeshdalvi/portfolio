@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-study: var(--study);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-archivo), system-ui, sans-serif;
@@ -44,6 +45,8 @@
   /* The single accent. Used for the featured band, key figures and focus. */
   --primary: #1f3df5;
   --primary-foreground: #ffffff;
+  /* Study track on the career timeline, and the copied confirmation. */
+  --study: #0b7348;
   --secondary: #e9e7e1;
   --secondary-foreground: #0a0a0b;
   --muted: #e9e7e1;
