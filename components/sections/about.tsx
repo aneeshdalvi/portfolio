@@ -1,15 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/motion/reveal";
 import { about, experience, profile, skills } from "@/lib/content";
 
 export function About() {
   return (
     <section id="about" className="border-b border-border/60">
       <div className="mx-auto max-w-4xl px-6 py-20">
-        <h2 className="text-2xl font-semibold tracking-tight">About</h2>
+        <Reveal>
+          <h2 className="text-2xl font-semibold tracking-tight">About</h2>
+        </Reveal>
 
         <div className="mt-8 grid gap-12 sm:grid-cols-[1.4fr_1fr]">
-          <div className="flex flex-col gap-6">
+          <Reveal delay={0.08} className="flex flex-col gap-6">
             <p className="text-muted-foreground">{about}</p>
 
             <div className="flex flex-col gap-4">
@@ -32,9 +35,9 @@ export function About() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-6">
+          <Reveal delay={0.16} className="flex flex-col gap-6">
             <div className="flex flex-wrap gap-1.5">
               {skills.map((skill) => (
                 <Badge
@@ -55,7 +58,7 @@ export function About() {
                 </a>
               }
             />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

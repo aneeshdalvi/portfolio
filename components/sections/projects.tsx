@@ -7,16 +7,20 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/motion/reveal";
 import { projects } from "@/lib/content";
 
 export function Projects() {
   return (
     <section id="projects" className="border-b border-border/60">
       <div className="mx-auto max-w-4xl px-6 py-20">
-        <h2 className="text-2xl font-semibold tracking-tight">Projects</h2>
+        <Reveal>
+          <h2 className="text-2xl font-semibold tracking-tight">Projects</h2>
+        </Reveal>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => (
-            <Card key={project.name} className="ring-border/60">
+          {projects.map((project, index) => (
+            <Reveal key={project.name} delay={index * 0.08}>
+              <Card className="ring-border/60 transition-all duration-200 hover:-translate-y-1 hover:ring-amber-400/40 hover:shadow-[0_8px_30px_-12px_rgba(245,158,11,0.25)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <CardHeader className="flex-row items-start justify-between gap-2">
                 <CardTitle className="text-base">
                   <a
@@ -60,7 +64,8 @@ export function Projects() {
                   {project.date}
                 </span>
               </CardFooter>
-            </Card>
+              </Card>
+            </Reveal>
           ))}
         </div>
       </div>
