@@ -47,8 +47,8 @@ export const projects: Project[] = [
   {
     name: "Allocation Platform",
     description:
-      "Multi-agent AI platform on LangGraph that lets finance teams query, answer, and visualize the impact of simulations run against Walmart's allocation engines across financial reporting workflows.",
-    tech: ["Python", "LangGraph", "LLMs", "GCP"],
+      "A multi-agent AI chatbot for changes to Walmart's allocation engines. Finance teams ask what a change would do, see the simulated P&L, and get a pull request in the dbt ETL project.",
+    tech: ["Python", "LangGraph", "LLMs", "dbt", "GCP"],
     date: "2026",
   },
   {

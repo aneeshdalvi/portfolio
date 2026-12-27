@@ -42,21 +42,18 @@ export function Projects() {
   return (
     <section id="projects" aria-label="Work">
       <div className="bg-primary text-primary-foreground">
-        <div className="shell grid gap-12 py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:py-24">
-          <div className="flex flex-col justify-between gap-8">
-            <div>
-              <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
-                <ProjectName project={featured} />
-              </h2>
-              <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-pretty">
-                {featured.description}
-              </p>
-            </div>
-            <div className="text-white/85">
+        <div className="shell py-14 lg:py-20">
+          <AllocationDemo>
+            <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+              <ProjectName project={featured} />
+            </h2>
+            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-pretty">
+              {featured.description}
+            </p>
+            <div className="mt-4 text-white/85">
               <ProjectMeta project={featured} />
             </div>
-          </div>
-          <AllocationDemo />
+          </AllocationDemo>
         </div>
       </div>
 
