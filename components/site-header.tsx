@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/content";
 
+// Contact is deliberately absent here — the "Get in touch" button is the
+// single contact affordance, so a nav link to the same anchor would be
+// pure duplication.
 const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
