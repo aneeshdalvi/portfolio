@@ -5,7 +5,13 @@ export const profile = {
   name: "Aneesh Dalvi",
   role: "Staff Software Engineer",
   company: { name: "Walmart Global Tech", logo: "/logos/walmart.svg" },
-  degrees: ["MS Software Engineering", "MBA Strategic & Marketing Management"],
+  degrees: [
+    { name: "MS Software Engineering", logo: "/logos/asu.svg" },
+    {
+      name: "MBA Strategic & Marketing Management",
+      logo: "/logos/cumberlands.svg",
+    },
+  ],
   tagline:
     "I build data and AI platforms that help finance and supply-chain teams make faster, more reliable decisions at enterprise scale.",
   location: "Rogers, Arkansas",
