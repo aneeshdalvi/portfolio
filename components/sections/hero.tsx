@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeroSpotlight } from "@/components/hero-spotlight";
 import type { CSSProperties } from "react";
 import { profile } from "@/lib/content";
 
@@ -21,7 +22,8 @@ export function Hero() {
         />
       </div>
 
-      <div className="flex flex-col justify-between gap-7 px-5 py-8 md:py-10 md:pr-10 md:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
+      <div className="relative isolate flex flex-col justify-between gap-7 px-5 py-8 md:py-10 md:pr-10 md:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
+        <HeroSpotlight />
         <h1 className="intro-name display text-[clamp(3.75rem,min(10.5vw,17svh),10rem)]">
           <span className="intro-greeting mb-[0.45em] block text-[max(1.375rem,0.27em)] leading-none font-medium tracking-tight">
             Hi, I&apos;m{" "}
