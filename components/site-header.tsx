@@ -13,11 +13,14 @@ export function SiteHeader() {
         <a
           href="#top"
           aria-label={`${profile.name}, back to top`}
-          className="py-2 text-xl font-bold tracking-tight"
+          className="group py-2 text-lg font-bold tracking-tight sm:text-xl"
         >
-          {/* Reads "AD" beside the hero, then each initial unfolds into its
-              name once the hero's name has scrolled away. */}
-          <span aria-hidden="true" className="flex">
+          {/* Reads "AD" beside the hero, then the box stretches as each initial
+              unfolds into its name once the hero's name has scrolled away. */}
+          <span
+            aria-hidden="true"
+            className="flex rounded-md bg-primary px-2 py-1 leading-snug text-primary-foreground transition-colors group-hover:bg-foreground sm:px-2.5"
+          >
             {profile.name.split(" ").map((word) => (
               <span key={word} className="header-word flex">
                 {word[0]}
