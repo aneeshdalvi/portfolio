@@ -1,6 +1,5 @@
 "use client";
 
-import { Fragment } from "react";
 import Image from "next/image";
 import { motion, type Variants } from "motion/react";
 import { Button } from "@/components/ui/button";
@@ -33,7 +32,7 @@ export function Hero() {
         <motion.div variants={item} className="shrink-0 sm:order-2">
           <Image
             src="/aneesh.jpg"
-            alt={`${profile.name}, ${profile.roles.join(" and ")}`}
+            alt={`${profile.name}, ${profile.roles[0]}`}
             width={786}
             height={1000}
             priority
@@ -44,15 +43,17 @@ export function Hero() {
         <div className="flex flex-col sm:order-1">
           <motion.div
             variants={item}
-            className="flex items-center gap-3 font-mono text-sm text-amber-400"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-sm text-amber-400"
           >
+            {/* Divider is grouped with its label so the two wrap together —
+                otherwise a stranded "|" is left at the end of a line. */}
             {profile.roles.map((role, index) => (
-              <Fragment key={role}>
+              <span key={role} className="inline-flex items-center gap-3">
                 {index > 0 && (
                   <span className="h-3 w-px bg-amber-400/40" aria-hidden="true" />
                 )}
-                <span>{role}</span>
-              </Fragment>
+                {role}
+              </span>
             ))}
           </motion.div>
           <motion.h1
