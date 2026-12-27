@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Reveal } from "@/components/motion/reveal";
 import { profile } from "@/lib/content";
 
 // TODO(aneesh): create a form at https://formspree.io and set
@@ -44,7 +45,7 @@ export function Contact() {
 
   return (
     <section id="contact">
-      <div className="mx-auto max-w-4xl px-6 py-20">
+      <Reveal className="mx-auto max-w-4xl px-6 py-20">
         <h2 className="text-2xl font-semibold tracking-tight">Contact</h2>
         <p className="mt-3 max-w-md text-muted-foreground">
           Have a role, project, or question in mind? Send a message below.
@@ -124,7 +125,7 @@ export function Contact() {
             </p>
           )}
         </form>
-      </div>
+      </Reveal>
     </section>
   );
 }
