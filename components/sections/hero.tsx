@@ -63,9 +63,19 @@ export function Hero() {
           <p className="mt-4 max-w-[40ch] text-xl leading-snug font-medium text-pretty sm:text-2xl lg:text-[1.75rem]">
             {profile.tagline}
           </p>
-          <ul className="mt-5 text-muted-foreground">
+          <ul className="mt-5 space-y-1 text-muted-foreground">
             {profile.degrees.map((degree) => (
-              <li key={degree}>{degree}</li>
+              <li key={degree.name} className="flex items-center gap-2.5">
+                {/* Same width as the company logo, so the text lines up. */}
+                <Image
+                  src={degree.logo}
+                  alt=""
+                  width={32}
+                  height={24}
+                  className="h-6 w-8 shrink-0 object-contain"
+                />
+                {degree.name}
+              </li>
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
