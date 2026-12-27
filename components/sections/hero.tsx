@@ -25,7 +25,7 @@ export function Hero() {
         initial="hidden"
         animate="visible"
         variants={container}
-        className="relative mx-auto flex max-w-4xl flex-col gap-6 px-6 py-28 sm:py-36"
+        className="relative mx-auto flex max-w-4xl flex-col px-6 py-28 sm:py-36"
       >
         <motion.div
           variants={item}
@@ -45,14 +45,17 @@ export function Hero() {
         </motion.div>
         <motion.h1
           variants={item}
-          className="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+          className="mt-6 text-6xl font-semibold tracking-tight text-balance sm:text-7xl"
         >
           {profile.name}
         </motion.h1>
-        <motion.p variants={item} className="max-w-xl text-lg text-muted-foreground">
+        <motion.p
+          variants={item}
+          className="mt-4 max-w-xl text-lg text-muted-foreground"
+        >
           {profile.tagline}
         </motion.p>
-        <motion.div variants={item} className="flex flex-wrap gap-3 pt-2">
+        <motion.div variants={item} className="mt-8 flex flex-wrap gap-3">
           <Button render={<a href="#projects">View projects</a>} />
           <Button
             variant="outline"
