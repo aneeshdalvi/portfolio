@@ -15,7 +15,7 @@ export function SiteHeader() {
           aria-label={`${profile.name}, back to top`}
           className="flex items-center gap-3 py-2"
         >
-          {/* Same mark as app/icon.svg: one flow splitting into three. */}
+          {/* Same mark as app/icon.svg: one flow splitting in two. */}
           <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
             <rect width="32" height="32" rx="6" className="fill-primary" />
             <path
