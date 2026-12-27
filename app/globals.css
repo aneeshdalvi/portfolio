@@ -167,7 +167,44 @@
     animation-delay: 0.36s;
   }
 
+  /* Project drawings hold on their first frame until scrolled into view. With
+     scripting off they are simply shown finished. */
+  @media (scripting: enabled) {
+    .scene :is(.scene-draw, .scene-pop, .scene-grow, .scene-run) {
+      animation: var(--duration, 0.5s) cubic-bezier(0.16, 1, 0.3, 1)
+        var(--delay, 0s) both paused;
+    }
+    .scene[data-playing] :is(.scene-draw, .scene-pop, .scene-grow, .scene-run) {
+      animation-play-state: running;
+    }
+    .scene .scene-draw {
+      animation-name: scene-draw;
+      animation-timing-function: ease-in-out;
+    }
+    .scene .scene-pop {
+      animation-name: scene-pop;
+    }
+    .scene .scene-grow {
+      animation-name: scene-grow;
+    }
+    .scene .scene-run {
+      animation-name: scene-grow;
+      animation-timing-function: linear;
+    }
+  }
+
   @supports (animation-timeline: view()) and (animation-range: entry) {
+    body {
+      timeline-scope: --hero-name;
+    }
+    .intro-name {
+      view-timeline: --hero-name;
+    }
+    .header-name {
+      animation: header-name linear both;
+      animation-timeline: --hero-name;
+      animation-range: exit 40% exit 100%;
+    }
     .scroll-expand {
       animation: expand linear both;
       animation-timeline: view();
@@ -208,6 +245,50 @@
           cover calc(22% + var(--from) * 1.4%);
       }
     }
+  }
+}
+
+/* The hero already shows the name in full, so the header starts without it. */
+.header-name {
+  opacity: 0;
+}
+@keyframes header-name {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scene-draw {
+  stroke-dasharray: 1;
+}
+.scene-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.scene-grow,
+.scene-run {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+@keyframes scene-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes scene-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes scene-grow {
+  from {
+    transform: scaleX(0);
   }
 }
 
