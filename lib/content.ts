@@ -63,7 +63,7 @@ export const projects: Project[] = [
       value: "100%",
       label: "reduction in business-reported discrepancies",
     },
-    tech: ["Spring Boot", "React", "BigQuery"],
+    tech: ["Spring Boot", "React", "Kafka", "BigQuery", "GCP"],
     date: "2024–2026",
   },
   {
