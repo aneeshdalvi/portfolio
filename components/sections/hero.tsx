@@ -21,7 +21,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="flex flex-col justify-between gap-10 px-5 py-8 md:py-10 md:pr-10 md:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
+      <div className="flex flex-col justify-between gap-7 px-5 py-8 md:py-10 md:pr-10 md:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
         <h1 className="intro-name display text-[clamp(3.75rem,min(10.5vw,17svh),10rem)]">
           <span className="intro-greeting mb-[0.45em] block text-[max(1.375rem,0.27em)] leading-none font-medium tracking-tight">
             Hi, I&apos;m{" "}
@@ -48,15 +48,27 @@ export function Hero() {
         </h1>
 
         <div className="intro-text">
-          <p className="max-w-[40ch] text-xl leading-snug font-medium text-pretty sm:text-2xl lg:text-[1.75rem]">
+          <p className="flex items-center gap-2.5 text-lg leading-snug font-semibold sm:text-xl">
+            <Image
+              src={profile.company.logo}
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 shrink-0"
+            />
+            <span>
+              {profile.role} at {profile.company.name}
+            </span>
+          </p>
+          <p className="mt-4 max-w-[40ch] text-xl leading-snug font-medium text-pretty sm:text-2xl lg:text-[1.75rem]">
             {profile.tagline}
           </p>
-          <ul className="mt-6 text-muted-foreground">
-            {profile.roles.map((role) => (
-              <li key={role}>{role}</li>
+          <ul className="mt-5 text-muted-foreground">
+            {profile.degrees.map((degree) => (
+              <li key={degree}>{degree}</li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
             <a
               href="#projects"
               className="rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground transition-colors hover:bg-foreground"

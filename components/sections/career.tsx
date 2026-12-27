@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { education, experience } from "@/lib/content";
 
@@ -98,7 +99,16 @@ export function Career() {
                   title={entry.role}
                   period={entry.period}
                 >
-                  <p>{entry.org}</p>
+                  <p className="mt-1 flex items-center gap-2">
+                    <Image
+                      src={entry.logo}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="size-6"
+                    />
+                    {entry.org}
+                  </p>
                   <p className="mt-3 max-w-[62ch] leading-relaxed text-pretty text-muted-foreground">
                     {entry.summary}
                   </p>
