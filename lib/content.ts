@@ -3,9 +3,13 @@
 
 export const profile = {
   name: "Aneesh Dalvi",
-  // Dual positioning: engineering depth + business training. Shown side by
-  // side in the hero, so keep each one short.
-  roles: ["Staff Software Engineer", "MBA"],
+  // Role + both graduate degrees, shown as a divider-separated row in the
+  // hero. Wraps on narrow screens.
+  roles: [
+    "Staff Software Engineer",
+    "MS Software Engineering",
+    "MBA Strategic & Marketing Management",
+  ],
   tagline:
     "I build data and AI platforms that help finance and supply-chain teams make faster, more reliable decisions at enterprise scale.",
   location: "Rogers, Arkansas",
@@ -120,7 +124,7 @@ export type EducationEntry = {
 export const education: EducationEntry[] = [
   {
     degree: "MBA",
-    field: "Strategic Management",
+    field: "Strategic Management & Marketing Management",
     institution: "University of the Cumberlands",
     period: "2023 — 2026",
     // TODO(aneesh): the master resume said 4.0/4.0 but you flagged that as
