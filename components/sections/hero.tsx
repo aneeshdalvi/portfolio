@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion, type Variants } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Spotlight } from "@/components/ui/spotlight";
@@ -26,9 +27,22 @@ export function Hero() {
         variants={container}
         className="relative mx-auto flex max-w-4xl flex-col gap-6 px-6 py-28 sm:py-36"
       >
-        <motion.p variants={item} className="font-mono text-sm text-amber-400">
-          {profile.role}
-        </motion.p>
+        <motion.div
+          variants={item}
+          className="flex items-center gap-3 font-mono text-sm text-amber-400"
+        >
+          {profile.roles.map((role, index) => (
+            <Fragment key={role}>
+              {index > 0 && (
+                <span
+                  className="h-3 w-px bg-amber-400/40"
+                  aria-hidden="true"
+                />
+              )}
+              <span>{role}</span>
+            </Fragment>
+          ))}
+        </motion.div>
         <motion.h1
           variants={item}
           className="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
