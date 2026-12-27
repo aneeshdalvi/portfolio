@@ -17,6 +17,15 @@ export function Contact() {
   return (
     <footer id="contact" className="contact-band dark bg-background text-foreground">
       <div className="shell pt-16 lg:pt-28">
+        {profile.availability && (
+          <p className="mb-4 flex items-center gap-2.5 text-lg font-medium">
+            <span
+              aria-hidden="true"
+              className="size-2.5 rounded-full bg-[#3ecf8e]"
+            />
+            {profile.availability}
+          </p>
+        )}
         <h2 className="max-w-[30ch] text-xl leading-snug font-medium sm:text-2xl">
           Have a role, project, or question in mind?
         </h2>
