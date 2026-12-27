@@ -2,8 +2,11 @@
 
 export const profile = {
   name: "Aneesh Dalvi",
-  role: "Software Engineer",
-  tagline: "I build things for the web.", // TODO(aneesh): write a real one-line tagline
+  // Dual positioning: engineering depth + business training. Shown side by
+  // side in the hero, so keep each one short.
+  roles: ["Software Engineer", "MBA"],
+  tagline:
+    "[Placeholder tagline] One line that connects the engineering and the business side — what you build, and the judgment you bring to it.",
   location: "[Placeholder City, State]",
   email: "you@example.com", // TODO(aneesh): real contact email
   resumeUrl: "#", // TODO(aneesh): link to a hosted resume PDF
@@ -58,32 +61,68 @@ export type ExperienceEntry = {
   summary: string;
 };
 
-// TODO(aneesh): replace with your real work experience, most recent first.
+// TODO(aneesh): replace with your real corporate experience, most recent
+// first. Lead each summary with scope and impact, not responsibilities.
 export const experience: ExperienceEntry[] = [
   {
     role: "[Placeholder Role]",
     org: "[Placeholder Company]",
     period: "2024 — Present",
-    summary: "What you owned and the impact you had, in a sentence.",
+    summary: "What you owned, the scale you operated at, and the measurable impact.",
   },
   {
     role: "[Placeholder Role]",
     org: "[Placeholder Company]",
     period: "2022 — 2024",
-    summary: "What you owned and the impact you had, in a sentence.",
+    summary: "What you owned, the scale you operated at, and the measurable impact.",
   },
 ];
 
-// TODO(aneesh): trim/expand to your actual skill set.
-export const skills: string[] = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "Python",
-  "PostgreSQL",
-  "AWS",
+export type EducationEntry = {
+  degree: string;
+  field: string;
+  institution: string;
+  period: string;
+  detail?: string;
+};
+
+// TODO(aneesh): replace with your real degrees, most recent first.
+export const education: EducationEntry[] = [
+  {
+    degree: "MBA",
+    field: "[Placeholder concentration]",
+    institution: "[Placeholder University]",
+    period: "[20XX — 20XX]",
+    detail: "Optional: honors, relevant coursework, or a leadership role.",
+  },
+  {
+    degree: "[Placeholder B.S./B.E.]",
+    field: "[Placeholder major]",
+    institution: "[Placeholder University]",
+    period: "[20XX — 20XX]",
+  },
 ];
 
+// Split deliberately: the two columns are the point — they make the
+// engineer/MBA combination legible at a glance.
+// TODO(aneesh): trim/expand both lists to your actual skill set.
+export const skills = {
+  engineering: [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Python",
+    "PostgreSQL",
+    "AWS",
+  ],
+  business: [
+    "Product Strategy",
+    "Stakeholder Management",
+    "Financial Modeling",
+    "Go-to-Market",
+  ],
+};
+
 export const about =
-  "[Placeholder bio] A couple of sentences about who you are, what you work on, and what you care about. Keep it short — this section should read fast.";
+  "[Placeholder bio] Two or three sentences on who you are and the throughline between the engineering and the business work — the kind of problems you're drawn to and why the combination matters.";
