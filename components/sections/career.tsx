@@ -105,9 +105,10 @@ export function Career() {
                       alt=""
                       width={24}
                       height={24}
-                      className="size-6"
+                      className="h-6 w-auto"
                     />
                     {entry.org}
+                    {entry.orgNote && ` (${entry.orgNote})`}
                   </p>
                   <p className="mt-3 max-w-[62ch] leading-relaxed text-pretty text-muted-foreground">
                     {entry.summary}

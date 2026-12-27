@@ -95,6 +95,8 @@ export type ExperienceEntry = {
   from: number;
   to: number;
   org: string;
+  // Shown in brackets after the name, e.g. when a company has renamed.
+  orgNote?: string;
   logo: string;
   period: string;
   summary: string;
@@ -134,7 +136,8 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Software Engineer",
     org: "LTIMindtree",
-    logo: "/logos/ltimindtree.svg",
+    orgNote: "now LTM",
+    logo: "/logos/ltm.svg",
     period: "2016–2018",
     from: 2016,
     to: 2018,
