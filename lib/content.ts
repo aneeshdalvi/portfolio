@@ -24,11 +24,15 @@ export const profile = {
   },
 };
 
+// Which small drawing sits beside the project; see project-scene.tsx.
+export type Scene = "config" | "versions" | "parallel" | "forecast";
+
 export type Project = {
   name: string;
   description: string;
   // Headline result, set large beside the project.
   metric?: { value: string; label: string };
+  scene?: Scene;
   tech: string[];
   date: string;
   // Optional: the Walmart platforms below are internal systems with no
@@ -52,6 +56,7 @@ export const projects: Project[] = [
     description:
       "Configuration-driven platform that accelerated market onboarding for Walmart and Sam's Club allocation workflows.",
     metric: { value: "50%", label: "less engineering development time" },
+    scene: "config",
     tech: ["Python", "Spark", "Airflow"],
     date: "2024–2026",
   },
@@ -63,6 +68,7 @@ export const projects: Project[] = [
       value: "100%",
       label: "reduction in business-reported discrepancies",
     },
+    scene: "versions",
     tech: ["Spring Boot", "React", "Kafka", "BigQuery", "GCP"],
     date: "2024–2026",
   },
@@ -71,6 +77,7 @@ export const projects: Project[] = [
     description:
       "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration. Execution is 50% faster, with about 20 hours of daily pipeline runtime eliminated.",
     metric: { value: "$750K", label: "saved every year" },
+    scene: "parallel",
     tech: ["Spark", "GCP", "DataProc", "BigQuery"],
     date: "2020–2024",
   },
@@ -79,6 +86,7 @@ export const projects: Project[] = [
     description:
       "Two ML systems for pipeline reliability: a predictive model forecasting daily SLA misses, and an ARIMA-based detector surfacing outliers in daily sales data.",
     metric: { value: "90%", label: "accuracy forecasting SLA misses" },
+    scene: "forecast",
     tech: ["Python", "ARIMA", "Spark"],
     date: "2020–2024",
   },

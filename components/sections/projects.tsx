@@ -1,4 +1,5 @@
 import { AllocationDemo } from "@/components/allocation-demo";
+import { ProjectScene } from "@/components/project-scene";
 import { projects, type Project } from "@/lib/content";
 
 function ProjectName({ project }: { project: Project }) {
@@ -63,11 +64,11 @@ export function Projects() {
         {rest.map((project) => (
           <article
             key={project.name}
-            className="grid gap-x-10 gap-y-5 border-b py-10 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,5fr)_minmax(0,2fr)] lg:py-12"
+            className="grid gap-x-10 gap-y-7 border-b py-10 md:grid-cols-2 lg:grid-cols-3 lg:py-12"
           >
             {project.metric && (
-              <p className="md:row-span-2 lg:row-span-1">
-                <span className="scroll-expand display block text-[clamp(4rem,8.5vw,7.5rem)] text-primary">
+              <p>
+                <span className="scroll-expand display block text-[clamp(4rem,7.4vw,6.75rem)] text-primary">
                   {project.metric.value}
                 </span>
                 <span className="mt-3 block font-medium">
@@ -75,17 +76,22 @@ export function Projects() {
                 </span>
               </p>
             )}
-            <div>
+            <div className="md:row-span-2 lg:row-span-1">
               <h3 className="text-2xl font-semibold tracking-tight">
                 <ProjectName project={project} />
               </h3>
               <p className="mt-3 max-w-[56ch] leading-relaxed text-pretty text-muted-foreground">
                 {project.description}
               </p>
+              <div className="mt-5 text-[0.9375rem] text-muted-foreground">
+                <ProjectMeta project={project} />
+              </div>
             </div>
-            <div className="text-[0.9375rem] text-muted-foreground lg:pt-1.5">
-              <ProjectMeta project={project} />
-            </div>
+            {project.scene && (
+              <div className="md:col-start-1 md:row-start-2 lg:col-start-3 lg:row-start-1">
+                <ProjectScene scene={project.scene} />
+              </div>
+            )}
           </article>
         ))}
         <p className="pt-8 text-muted-foreground">
