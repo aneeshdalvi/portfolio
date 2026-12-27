@@ -167,6 +167,14 @@
     animation-delay: 0.36s;
   }
 
+  .chat-bubble {
+    transform-origin: bottom left;
+    animation: scene-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .tick {
+    animation: scene-draw 0.35s ease-out both;
+  }
+
   /* Project drawings hold on their first frame until scrolled into view. With
      scripting off they are simply shown finished. */
   @media (scripting: enabled) {
@@ -221,12 +229,12 @@
     .flow-draw {
       animation: wipe-right linear both;
       animation-timeline: view();
-      animation-range: entry 30% cover 42%;
+      animation-range: entry 0% entry 70%;
     }
     .flow-labels {
       animation: fade linear both;
       animation-timeline: view();
-      animation-range: cover 32% cover 44%;
+      animation-range: entry 30% entry 75%;
     }
     .timeline > .bar {
       animation: wipe-down linear both;
@@ -263,7 +271,8 @@
   }
 }
 
-.scene-draw {
+.scene-draw,
+.tick {
   stroke-dasharray: 1;
 }
 .scene-pop {
