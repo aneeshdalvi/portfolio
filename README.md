@@ -1,40 +1,70 @@
 # Aneesh Dalvi
 
-Live site: **https://aneeshdalvi.vercel.app**
+Personal portfolio of a Staff Software Engineer building data and AI platforms.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+**Live site: [aneeshdalvi.vercel.app](https://aneeshdalvi.vercel.app)**
 
-## Getting Started
+## Highlights
 
-First, run the development server:
+- **Allocation Platform walkthrough:** a what-if question runs through impact analysis, a P&L simulation and a pull request, shown in an interactive chart. It is scripted with sample numbers, with no live model or company data.
+- **Project drawings:** each project has a small animation of what it does.
+- **Career timeline:** work and study, to scale, side by side.
+- **Details:** a cursor spotlight, scroll-driven motion and a header that unfolds from "AD" into the full name.
+
+The layout is mobile-first, and the animations respect the reduced motion setting.
+
+## Built with
+
+- [Next.js](https://nextjs.org) (App Router) and TypeScript
+- [Tailwind CSS](https://tailwindcss.com), with [shadcn/ui](https://ui.shadcn.com) form components
+- Native CSS animations, with no animation library
+- Hosted on [Vercel](https://vercel.com)
+
+The site is prerendered and has no backend or database.
+
+## Run it locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command         | What it does           |
+| --------------- | ---------------------- |
+| `npm run dev`   | Start the dev server   |
+| `npm run lint`  | Check the code         |
+| `npm run build` | Create a production build |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+Most text (profile, projects, experience, education and skills) lives in [`lib/content.ts`](lib/content.ts).
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                  Layout, page and global styles
+components/sections/  Hero, projects, career, about and contact
+components/           Demo, drawings, header and other pieces
+lib/content.ts        Site content
+public/               Photo and logos
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact form (optional)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The form stays hidden until a [Formspree](https://formspree.io) form ID is set. Copy `.env.example` to `.env.local` and fill in:
 
-## Deploy on Vercel
+```bash
+NEXT_PUBLIC_FORMSPREE_ID=your_form_id
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+On Vercel, add the same variable in the project settings and redeploy.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Changes go through a pull request, where GitHub Actions runs lint and build. Merging to `main` deploys to Vercel.
+
+## License
+
+The code is under the [Apache License 2.0](LICENSE). Company and university logos are trademarks of their owners.
