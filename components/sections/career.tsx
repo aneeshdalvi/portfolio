@@ -1,0 +1,133 @@
+import type { CSSProperties } from "react";
+import { education, experience } from "@/lib/content";
+
+const entries = [...experience, ...education];
+const FIRST = Math.min(...entries.map((entry) => entry.from));
+const LAST = Math.max(...entries.map((entry) => entry.to));
+const years = Array.from({ length: LAST - FIRST }, (_, i) => FIRST + i);
+
+// Grid lines along the year axis. Line 1 starts the header track, so the
+// first year starts at line 2.
+const lines = (lane: number, from: number, to: number) =>
+  ({ "--lane": lane, "--from": from, "--to": to }) as CSSProperties;
+const place = (lane: number, from: number, to: number) =>
+  lines(lane, from - FIRST + 2, to - FIRST + 2);
+
+const block =
+  "m-px flex flex-col justify-between gap-1 overflow-hidden rounded-sm px-2 py-1.5 text-[0.8125rem] leading-tight xl:py-2";
+const laneName = "pb-2 font-semibold xl:self-center xl:pb-0";
+
+function Entry({
+  title,
+  period,
+  children,
+}: {
+  title: string;
+  period: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <li className="border-t border-foreground/20 py-6">
+      <div className="flex flex-wrap justify-between gap-x-6">
+        <h4 className="text-lg font-semibold">{title}</h4>
+        <p className="text-muted-foreground tabular-nums">{period}</p>
+      </div>
+      {children}
+    </li>
+  );
+}
+
+export function Career() {
+  return (
+    <section id="career" className="bg-secondary">
+      <div className="shell py-16 lg:py-24">
+        <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+          Work and study, side by side
+        </h2>
+
+        {/* Hidden from screen readers: the lists below carry the same facts. */}
+        <div
+          aria-hidden="true"
+          className="timeline mt-12"
+          style={{ "--years": years.length } as CSSProperties}
+        >
+          <p style={lines(2, 1, 2)} className={laneName}>
+            Work
+          </p>
+          <p style={lines(3, 1, 2)} className={laneName}>
+            Study
+          </p>
+          {years.map((year) => (
+            <p
+              key={year}
+              style={place(1, year, year + 1)}
+              className="border-t border-foreground/25 pt-1 text-[0.8125rem] text-muted-foreground tabular-nums xl:border-t-0 xl:border-l xl:pt-0 xl:pb-3 xl:pl-2"
+            >
+              {year}
+            </p>
+          ))}
+          {experience.map((entry) => (
+            <div
+              key={entry.period}
+              style={place(2, entry.from, entry.to)}
+              className={`${block} bg-primary text-primary-foreground`}
+            >
+              <span className="font-semibold">{entry.role}</span>
+              {entry.to - entry.from > 1 && <span>{entry.org}</span>}
+            </div>
+          ))}
+          {education.map((entry) => (
+            <div
+              key={entry.period}
+              style={place(3, entry.from, entry.to)}
+              className={`${block} bg-foreground text-background`}
+            >
+              <span className="font-semibold">{entry.degree}</span>
+              <span>{entry.institution}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-24">
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight">Experience</h3>
+            <ol className="mt-6">
+              {experience.map((entry) => (
+                <Entry
+                  key={entry.period}
+                  title={entry.role}
+                  period={entry.period}
+                >
+                  <p>{entry.org}</p>
+                  <p className="mt-3 max-w-[62ch] leading-relaxed text-pretty text-muted-foreground">
+                    {entry.summary}
+                  </p>
+                </Entry>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight">Education</h3>
+            <ol className="mt-6">
+              {education.map((entry) => (
+                <Entry
+                  key={entry.period}
+                  title={entry.degree}
+                  period={entry.period}
+                >
+                  <p>{entry.field}</p>
+                  <p className="mt-3 text-muted-foreground">
+                    {entry.institution}
+                  </p>
+                  {entry.detail && (
+                    <p className="text-muted-foreground">{entry.detail}</p>
+                  )}
+                </Entry>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

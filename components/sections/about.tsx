@@ -1,25 +1,12 @@
-import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/motion/reveal";
-import { SectionHeading } from "@/components/section-heading";
-import { about, education, experience, profile, skills } from "@/lib/content";
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-      {children}
-    </h3>
-  );
-}
+import { about, profile, skills } from "@/lib/content";
 
 function SkillGroup({ label, items }: { label: string; items: string[] }) {
   return (
-    <div className="flex flex-col gap-3">
-      <SectionLabel>{label}</SectionLabel>
-      <ul className="flex flex-col gap-1.5">
+    <div>
+      <h3 className="text-lg font-semibold">{label}</h3>
+      <ul className="mt-3 space-y-1.5 text-muted-foreground">
         {items.map((item) => (
-          <li key={item} className="text-sm text-muted-foreground">
-            {item}
-          </li>
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </div>
@@ -28,95 +15,30 @@ function SkillGroup({ label, items }: { label: string; items: string[] }) {
 
 export function About() {
   return (
-    <section id="about" className="border-b border-border/60">
-      <div className="mx-auto max-w-4xl px-6 py-20">
-        <Reveal>
-          <SectionHeading index="02" label="About">
-            About
-          </SectionHeading>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <p className="mt-6 max-w-2xl text-muted-foreground">{about}</p>
-        </Reveal>
-
-        <Reveal delay={0.12} className="mt-12 flex flex-col gap-5">
-          <SectionLabel>Experience</SectionLabel>
-          <div className="flex flex-col gap-6">
-            {experience.map((entry) => (
-              <div
-                key={`${entry.org}-${entry.period}`}
-                className="flex flex-col gap-1 border-l border-border/60 pl-4"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <p className="text-sm font-medium">{entry.role}</p>
-                  <p className="font-mono text-xs text-muted-foreground">
-                    {entry.period}
-                  </p>
-                </div>
-                <p className="text-sm text-amber-400/90">{entry.org}</p>
-                <p className="text-base text-muted-foreground">
-                  {entry.summary}
-                </p>
-              </div>
+    <section id="about" aria-label="About">
+      <div className="shell grid gap-14 py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20 lg:py-28">
+        <div>
+          <div className="max-w-[46ch] space-y-6 text-xl leading-normal text-pretty lg:text-2xl lg:leading-normal">
+            {about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </Reveal>
-
-        <Reveal delay={0.16} className="mt-12 flex flex-col gap-5">
-          <SectionLabel>Education</SectionLabel>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {education.map((entry) => (
-              <div
-                key={`${entry.institution}-${entry.degree}`}
-                className="flex flex-col gap-1 border-l border-border/60 pl-4"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <p className="text-sm font-medium">
-                    {entry.degree}
-                    <span className="text-muted-foreground">
-                      {" "}
-                      · {entry.field}
-                    </span>
-                  </p>
-                  <p className="font-mono text-xs text-muted-foreground">
-                    {entry.period}
-                  </p>
-                </div>
-                <p className="text-sm text-amber-400/90">{entry.institution}</p>
-                {entry.detail && (
-                  <p className="text-sm text-muted-foreground">
-                    {entry.detail}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.2} className="mt-12 flex flex-col gap-8">
-          <div className="grid gap-8 sm:grid-cols-2">
-            <SkillGroup label="Engineering" items={skills.engineering} />
-            <SkillGroup label="Business" items={skills.business} />
-          </div>
-
-          {/* Hidden until a real hosted URL exists — no dead links. */}
+          {/* Hidden until a real hosted URL exists, so there is no dead link. */}
           {profile.resumeUrl && (
-            <Button
-              variant="outline"
-              className="w-fit"
-              render={
-                <a
-                  href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View resume
-                </a>
-              }
-            />
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-block rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground transition-colors hover:bg-foreground"
+            >
+              View resume
+            </a>
           )}
-        </Reveal>
+        </div>
+        <div className="grid content-start gap-10 sm:grid-cols-2 lg:pt-1.5">
+          <SkillGroup label="Engineering" items={skills.engineering} />
+          <SkillGroup label="Business" items={skills.business} />
+        </div>
       </div>
     </section>
   );

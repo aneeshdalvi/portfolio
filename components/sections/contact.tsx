@@ -1,134 +1,59 @@
-"use client";
-
-import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Reveal } from "@/components/motion/reveal";
-import { SectionHeading } from "@/components/section-heading";
+import { ContactForm } from "@/components/contact-form";
+import { CopyEmail } from "@/components/copy-email";
 import { profile } from "@/lib/content";
 
 // TODO(aneesh): create a form at https://formspree.io and set
-// NEXT_PUBLIC_FORMSPREE_ID in the project's env (e.g. Vercel project
-// settings) to make this form actually deliver messages.
+// NEXT_PUBLIC_FORMSPREE_ID (e.g. in Vercel project settings). Until then the
+// form is left out and visitors get the email address, which always works.
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
-const isConfigured = Boolean(FORMSPREE_ID);
 
-type Status = "idle" | "submitting" | "success" | "error";
+// Static rather than `new Date().getFullYear()`: Next's Cache Components
+// reject non-deterministic reads during prerender. Bump yearly.
+const YEAR = 2026;
+
+const link = "py-2 underline-offset-4 hover:underline";
 
 export function Contact() {
-  const [status, setStatus] = useState<Status>("idle");
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!isConfigured) return;
-
-    const form = event.currentTarget;
-    setStatus("submitting");
-
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-      if (res.ok) {
-        setStatus("success");
-        form.reset();
-      } else {
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
-    }
-  }
-
   return (
-    <section id="contact">
-      <Reveal className="mx-auto max-w-4xl px-6 py-24">
-        <SectionHeading index="03" label="Contact">
-          Contact
-        </SectionHeading>
-        <p className="mt-3 max-w-md text-muted-foreground">
-          Have a role, project, or question in mind? Send a message below.
-        </p>
+    <footer id="contact" className="dark bg-background text-foreground">
+      <div className="shell pt-16 lg:pt-28">
+        <h2 className="max-w-[30ch] text-xl leading-snug font-medium sm:text-2xl">
+          Have a role, project, or question in mind?
+        </h2>
+        <a
+          href={`mailto:${profile.email}`}
+          className="display mt-6 block w-fit max-w-full text-[clamp(1.25rem,5.6vw,5.25rem)] leading-tight underline decoration-1 underline-offset-[0.18em] hover:decoration-4"
+        >
+          {profile.email}
+        </a>
+        <CopyEmail email={profile.email} />
 
-        {!isConfigured && (
-          <p className="mt-6 max-w-md rounded-lg border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
-            This form isn&apos;t wired up yet. Aneesh needs to create a form
-            at{" "}
+        {FORMSPREE_ID && <ContactForm formId={FORMSPREE_ID} />}
+
+        <div className="mt-20 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-6 lg:mt-28">
+          <p className="text-muted-foreground">
+            © {YEAR} {profile.name}, {profile.location}
+          </p>
+          <div className="flex gap-6">
             <a
-              href="https://formspree.io"
+              href={profile.social.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-2"
+              className={link}
             >
-              formspree.io
-            </a>{" "}
-            and set <code className="font-mono">NEXT_PUBLIC_FORMSPREE_ID</code>{" "}
-            in the project&apos;s environment variables.
-          </p>
-        )}
-
-        <form
-          onSubmit={handleSubmit}
-          className="mt-8 flex max-w-md flex-col gap-4"
-        >
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="name">Name</Label>
-            <Input
-              id="name"
-              name="name"
-              required
-              disabled={status === "submitting"}
-            />
+              GitHub
+            </a>
+            <a
+              href={profile.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={link}
+            >
+              LinkedIn
+            </a>
           </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              required
-              disabled={status === "submitting"}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="message">Message</Label>
-            <Textarea
-              id="message"
-              name="message"
-              rows={5}
-              required
-              disabled={status === "submitting"}
-            />
-          </div>
-
-          <Button
-            type="submit"
-            disabled={status === "submitting"}
-            className="w-fit"
-          >
-            {status === "submitting" ? "Sending…" : "Send message"}
-          </Button>
-
-          {status === "success" && (
-            <p className="text-sm text-emerald-400">
-              Thanks, your message is on its way.
-            </p>
-          )}
-          {status === "error" && (
-            <p className="text-sm text-destructive">
-              Something went wrong. Try emailing{" "}
-              <a href={`mailto:${profile.email}`} className="underline">
-                {profile.email}
-              </a>{" "}
-              directly.
-            </p>
-          )}
-        </form>
-      </Reveal>
-    </section>
+        </div>
+      </div>
+    </footer>
   );
 }

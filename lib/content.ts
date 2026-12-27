@@ -27,16 +27,18 @@ export const profile = {
 export type Project = {
   name: string;
   description: string;
+  // Headline result, set large beside the project.
+  metric?: { value: string; label: string };
   tech: string[];
   date: string;
   // Optional: the Walmart platforms below are internal systems with no
-  // public demo or repo, so the card renders the name as plain text rather
+  // public demo or repo, so the entry renders the name as plain text rather
   // than a link that goes nowhere.
   href?: string;
   repoHref?: string;
 };
 
-// The FIRST entry renders as the large featured tile.
+// The FIRST entry renders as the full-width featured band.
 export const projects: Project[] = [
   {
     name: "Allocation Platform",
@@ -48,35 +50,46 @@ export const projects: Project[] = [
   {
     name: "Helix",
     description:
-      "Configuration-driven platform that cut engineering development time by 50% and accelerated market onboarding for Walmart and Sam's Club allocation workflows.",
+      "Configuration-driven platform that accelerated market onboarding for Walmart and Sam's Club allocation workflows.",
+    metric: { value: "50%", label: "less engineering development time" },
     tech: ["Java", "Spring Boot", "Spark", "Airflow"],
     date: "2024–2026",
   },
   {
     name: "DataGate",
     description:
-      "End-to-end audit versioning system that improved traceability of financial source data and drove a 100% reduction in business-reported discrepancies.",
+      "End-to-end audit versioning system that improved traceability of financial source data.",
+    metric: {
+      value: "100%",
+      label: "reduction in business-reported discrepancies",
+    },
     tech: ["Spring Boot", "React", "BigQuery"],
     date: "2024–2026",
   },
   {
     name: "Serverless Spark ETL Redesign",
     description:
-      "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration, delivering $750K in annual savings, 50% faster execution, and ~20 hours of daily pipeline runtime eliminated.",
+      "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration. Execution is 50% faster, with about 20 hours of daily pipeline runtime eliminated.",
+    metric: { value: "$750K", label: "saved every year" },
     tech: ["Spark", "GCP", "DataProc", "BigQuery"],
     date: "2020–2024",
   },
   {
     name: "SLA Prediction & Data Quality",
     description:
-      "Two ML systems for pipeline reliability: a predictive model forecasting daily SLA misses at 90% accuracy, and an ARIMA-based detector surfacing outliers in daily sales data.",
+      "Two ML systems for pipeline reliability: a predictive model forecasting daily SLA misses, and an ARIMA-based detector surfacing outliers in daily sales data.",
+    metric: { value: "90%", label: "accuracy forecasting SLA misses" },
     tech: ["Python", "ARIMA", "Spark"],
     date: "2020–2024",
   },
 ];
 
+// `from`/`to` are years and place the entry on the career timeline; `to` is
+// exclusive, so an ongoing role ends at the year after the current one.
 export type ExperienceEntry = {
   role: string;
+  from: number;
+  to: number;
   org: string;
   period: string;
   summary: string;
@@ -87,6 +100,8 @@ export const experience: ExperienceEntry[] = [
     role: "Staff Software Engineer",
     org: "Walmart Global Tech",
     period: "2026–Present",
+    from: 2026,
+    to: 2027,
     summary:
       "Architecting a multi-agent AI allocation platform for finance teams, and scaling DataGate's file processing from 5 MB to 250 MB per file with streaming support.",
   },
@@ -94,6 +109,8 @@ export const experience: ExperienceEntry[] = [
     role: "Senior Software Engineer",
     org: "Walmart Global Tech",
     period: "2024–2026",
+    from: 2024,
+    to: 2026,
     summary:
       "Built Helix and DataGate, led the Allocation Engine migration onto Helix, and shipped reusable orchestration components and data APIs adopted by 50+ downstream teams.",
   },
@@ -101,6 +118,8 @@ export const experience: ExperienceEntry[] = [
     role: "Data Engineer 3",
     org: "Walmart Global Tech",
     period: "2020–2024",
+    from: 2020,
+    to: 2024,
     summary:
       "Delivered $750K in annual savings through a serverless Spark and GPU ETL redesign, migrated Global Finance workflows to GCP, and led two ML projects including SLA failure prediction at 90% accuracy.",
   },
@@ -108,6 +127,8 @@ export const experience: ExperienceEntry[] = [
     role: "Software Engineer",
     org: "LTIMindtree",
     period: "2016–2018",
+    from: 2016,
+    to: 2018,
     summary:
       "Built educational CRM web applications for a government client and delivered three proofs of concept for the CX Cloud team, including a text and voice chatbot integrated with Oracle Sales Cloud.",
   },
@@ -116,6 +137,8 @@ export const experience: ExperienceEntry[] = [
 export type EducationEntry = {
   degree: string;
   field: string;
+  from: number;
+  to: number;
   institution: string;
   period: string;
   detail?: string;
@@ -127,6 +150,8 @@ export const education: EducationEntry[] = [
     field: "Strategic Management & Marketing Management",
     institution: "University of the Cumberlands",
     period: "2023–2026",
+    from: 2023,
+    to: 2026,
     // TODO(aneesh): the master resume said 4.0/4.0 but you flagged that as
     // wrong — add the correct GPA here, or leave it off entirely.
   },
@@ -135,6 +160,8 @@ export const education: EducationEntry[] = [
     field: "Computer Software Engineering",
     institution: "Arizona State University",
     period: "2018–2020",
+    from: 2018,
+    to: 2020,
     detail: "Ira A. Fulton Schools of Engineering · CGPA 3.91 / 4.0",
   },
   {
@@ -142,6 +169,8 @@ export const education: EducationEntry[] = [
     field: "Computer Engineering",
     institution: "University of Mumbai (VESIT)",
     period: "2012–2016",
+    from: 2012,
+    to: 2016,
   },
 ];
 
@@ -166,5 +195,7 @@ export const skills = {
   ],
 };
 
-export const about =
-  "I'm a Staff Software Engineer at Walmart Global Tech, where I design data and AI platforms that process billions of records a day for global finance, supply chain, and business operations. Over eight years I've worked across ETL at scale, cloud migrations, and most recently agentic AI systems and self-healing data pipelines. The MBA is the other half of how I work: I frame architecture decisions through cost, risk, and speed, so engineering execution and business priorities stay part of the same conversation.";
+export const about = [
+  "I'm a Staff Software Engineer at Walmart Global Tech, where I design data and AI platforms that process billions of records a day for global finance, supply chain, and business operations. Over eight years I've worked across ETL at scale, cloud migrations, and most recently agentic AI systems and self-healing data pipelines.",
+  "The MBA is the other half of how I work: I frame architecture decisions through cost, risk, and speed, so engineering execution and business priorities stay part of the same conversation.",
+];

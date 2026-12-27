@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
+import { Career } from "@/components/sections/career";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 
@@ -12,10 +12,10 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Projects />
+        <Career />
         <About />
-        <Contact />
       </main>
-      <SiteFooter />
+      <Contact />
     </>
   );
 }
