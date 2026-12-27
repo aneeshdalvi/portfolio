@@ -15,7 +15,7 @@ const place = (lane: number, from: number, to: number) =>
   lines(lane, from - FIRST + 2, to - FIRST + 2);
 
 const block =
-  "bar m-px flex flex-col justify-between gap-1 overflow-hidden rounded-sm px-2 py-1.5 text-[0.8125rem] leading-tight xl:py-2";
+  "bar relative m-px flex flex-col justify-between gap-1 overflow-hidden rounded-sm px-2 py-1.5 text-[0.8125rem] leading-tight max-[359px]:text-xs xl:py-2";
 const laneName = "pb-2 font-semibold xl:self-center xl:pb-0";
 
 function Entry({
@@ -74,7 +74,23 @@ export function Career() {
               className={`${block} bg-primary text-primary-foreground`}
             >
               <span className="font-semibold">{entry.role}</span>
-              {entry.to - entry.from > 1 && <span>{entry.org}</span>}
+              {/* One-year blocks only have room for the logo, in the corner. */}
+              <span
+                className={
+                  entry.to - entry.from > 1
+                    ? "flex flex-wrap items-center gap-x-1.5 gap-y-0.5"
+                    : "absolute right-2 bottom-1.5 xl:bottom-2"
+                }
+              >
+                <Image
+                  src={entry.logoOnBlue ?? entry.logo}
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="h-4.5 w-auto shrink-0"
+                />
+                {entry.to - entry.from > 1 && entry.org}
+              </span>
             </div>
           ))}
           {education.map((entry) => (
