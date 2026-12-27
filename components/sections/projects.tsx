@@ -22,15 +22,20 @@ function ProjectCard({
     <Card className="h-full ring-border/60 transition-all duration-200 hover:-translate-y-1 hover:ring-amber-400/40 hover:shadow-[0_8px_30px_-12px_rgba(245,158,11,0.25)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <CardHeader className="flex-row items-start justify-between gap-2">
         <CardTitle className={featured ? "text-xl" : "text-base"}>
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-amber-400"
-          >
-            {project.name}
-            <ArrowUpRight className={featured ? "size-4" : "size-3.5"} />
-          </a>
+          {project.href ? (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-amber-400"
+            >
+              {project.name}
+              <ArrowUpRight className={featured ? "size-4" : "size-3.5"} />
+            </a>
+          ) : (
+            // Internal/proprietary work — render plain rather than linking nowhere.
+            project.name
+          )}
         </CardTitle>
         {project.repoHref && (
           <a
@@ -79,6 +84,10 @@ export function Projects() {
           <SectionHeading index="01" label="Projects">
             Projects
           </SectionHeading>
+          <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+            Platform work at Walmart Global Tech. These are internal systems,
+            so there are no public repos or demos to link.
+          </p>
         </Reveal>
 
         <div className="mt-10 flex flex-col gap-6">
