@@ -13,19 +13,17 @@ export function SiteHeader() {
         <a
           href="#top"
           aria-label={`${profile.name}, back to top`}
-          className="flex items-center gap-3 py-2"
+          className="py-2 text-xl font-bold tracking-tight"
         >
-          {/* Same mark as app/icon.svg: one flow splitting in two. */}
-          <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
-            <rect width="32" height="32" rx="6" className="fill-primary" />
-            <path
-              d="M0 11h7c8 0 9-5 25-5v5c-14 0-14 5-20 5 6 0 6 5 20 5v5c-16 0-17-5-25-5H0z"
-              fill="#fff"
-            />
-          </svg>
-          {/* Appears once the hero's name has scrolled away. */}
-          <span className="header-name hidden font-semibold min-[360px]:inline tracking-tight whitespace-nowrap">
-            {profile.name}
+          {/* Reads "AD" beside the hero, then each initial unfolds into its
+              name once the hero's name has scrolled away. */}
+          <span aria-hidden="true" className="flex">
+            {profile.name.split(" ").map((word) => (
+              <span key={word} className="header-word flex">
+                {word[0]}
+                <span className="header-rest">{word.slice(1)}</span>
+              </span>
+            ))}
           </span>
         </a>
         <nav className="flex gap-5 sm:gap-8">

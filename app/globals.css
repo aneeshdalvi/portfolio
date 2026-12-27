@@ -145,8 +145,12 @@
    Everything is visible without these rules, so browsers that lack
    scroll-driven animations, print, and reduced motion get the finished page. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .intro-name {
-    animation: expand 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .intro-greeting {
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .intro-letter {
+    animation: letter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.25s + var(--i) * 0.045s);
   }
   .intro-portrait {
     animation: unveil 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -158,13 +162,13 @@
     animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .intro-text > :nth-child(1) {
-    animation-delay: 0.2s;
+    animation-delay: 0.7s;
   }
   .intro-text > :nth-child(2) {
-    animation-delay: 0.28s;
+    animation-delay: 0.78s;
   }
   .intro-text > :nth-child(3) {
-    animation-delay: 0.36s;
+    animation-delay: 0.86s;
   }
 
   .chat-bubble {
@@ -208,10 +212,18 @@
     .intro-name {
       view-timeline: --hero-name;
     }
-    .header-name {
-      animation: header-name linear both;
-      animation-timeline: --hero-name;
-      animation-range: exit 40% exit 100%;
+    /* The narrowest phones only have room for the initials. */
+    @media (min-width: 22.5rem) {
+      .header-rest {
+        animation: unfold linear both;
+        animation-timeline: --hero-name;
+        animation-range: exit 40% exit 100%;
+      }
+      .header-word + .header-word {
+        animation: word-gap linear both;
+        animation-timeline: --hero-name;
+        animation-range: exit 40% exit 100%;
+      }
     }
     .scroll-expand {
       animation: expand linear both;
@@ -256,18 +268,29 @@
   }
 }
 
-/* The hero already shows the name in full, so the header starts without it. */
-.header-name {
-  opacity: 0;
+.header-rest {
+  max-width: 0;
+  overflow: hidden;
 }
-@keyframes header-name {
+@keyframes unfold {
   from {
+    max-width: 0;
     opacity: 0;
-    transform: translateX(-0.5rem);
   }
   to {
+    max-width: 3.25em;
     opacity: 1;
-    transform: none;
+  }
+}
+@keyframes word-gap {
+  to {
+    margin-left: 0.25em;
+  }
+}
+@keyframes letter {
+  from {
+    font-stretch: 62%;
+    opacity: 0;
   }
 }
 

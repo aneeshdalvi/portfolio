@@ -1,8 +1,9 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { profile } from "@/lib/content";
 
 export function Hero() {
-  const [firstName, ...rest] = profile.name.split(" ");
+  const words = profile.name.split(" ");
 
   return (
     <section
@@ -22,12 +23,28 @@ export function Hero() {
 
       <div className="flex flex-col justify-between gap-10 px-5 py-8 md:py-10 md:pr-10 md:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
         <h1 className="intro-name display text-[clamp(3.75rem,min(10.5vw,17svh),10rem)]">
-          <span className="mb-[0.45em] block text-[max(1.375rem,0.27em)] leading-none font-medium tracking-tight">
-            Hi, I&apos;m
+          <span className="intro-greeting mb-[0.45em] block text-[max(1.375rem,0.27em)] leading-none font-medium tracking-tight">
+            Hi, I&apos;m{" "}
           </span>
-          {firstName}
-          <br />
-          {rest.join(" ")}
+          {/* Letters are split only for the animation; read as one name. */}
+          <span className="sr-only">{profile.name}</span>
+          {words.map((word, w) => (
+            <span key={word} aria-hidden="true" className="block">
+              {[...word].map((letter, i) => (
+                <span
+                  key={i}
+                  className="intro-letter"
+                  style={
+                    {
+                      "--i": words.slice(0, w).join("").length + i,
+                    } as CSSProperties
+                  }
+                >
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
         </h1>
 
         <div className="intro-text">
