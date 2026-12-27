@@ -20,15 +20,18 @@ export function Hero() {
         />
       </div>
 
-      <div className="flex flex-col justify-between gap-10 px-5 py-8 md:py-12 md:pr-10 md:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
-        <h1 className="intro-name display text-[clamp(3.75rem,10.5vw,10rem)]">
+      <div className="flex flex-col justify-between gap-10 px-5 py-8 md:py-10 md:pr-10 md:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
+        <h1 className="intro-name display text-[clamp(3.75rem,min(10.5vw,17svh),10rem)]">
+          <span className="mb-[0.45em] block text-[max(1.375rem,0.27em)] leading-none font-medium tracking-tight">
+            Hi, I&apos;m
+          </span>
           {firstName}
           <br />
           {rest.join(" ")}
         </h1>
 
         <div className="intro-text">
-          <p className="max-w-[34ch] text-xl leading-snug font-medium text-pretty sm:text-2xl lg:text-[1.75rem]">
+          <p className="max-w-[40ch] text-xl leading-snug font-medium text-pretty sm:text-2xl lg:text-[1.75rem]">
             {profile.tagline}
           </p>
           <ul className="mt-6 text-muted-foreground">
