@@ -137,3 +137,120 @@
     grid-row: var(--lane);
   }
 }
+
+/* Motion. Archivo's width axis is the signature: big type expands into place.
+   Everything is visible without these rules, so browsers that lack
+   scroll-driven animations, print, and reduced motion get the finished page. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .intro-name {
+    animation: expand 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .intro-portrait {
+    animation: unveil 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .intro-portrait img {
+    animation: settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .intro-text > * {
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .intro-text > :nth-child(1) {
+    animation-delay: 0.2s;
+  }
+  .intro-text > :nth-child(2) {
+    animation-delay: 0.28s;
+  }
+  .intro-text > :nth-child(3) {
+    animation-delay: 0.36s;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .scroll-expand {
+      animation: expand linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    .contact-band {
+      view-timeline: --contact;
+    }
+    .contact-expand {
+      animation: expand linear both;
+      animation-timeline: --contact;
+      animation-range: entry 20% entry 95%;
+    }
+    .flow-draw {
+      animation: wipe-right linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 42%;
+    }
+    .flow-labels {
+      animation: fade linear both;
+      animation-timeline: view();
+      animation-range: cover 32% cover 44%;
+    }
+    .timeline > .bar {
+      animation: wipe-down linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @media (min-width: 80rem) {
+      .timeline {
+        view-timeline: --career;
+      }
+      /* Bars draw in the order the years happened. */
+      .timeline > .bar {
+        animation-name: wipe-right;
+        animation-timeline: --career;
+        animation-range: cover calc(12% + var(--from) * 1.4%)
+          cover calc(22% + var(--from) * 1.4%);
+      }
+    }
+  }
+}
+
+@keyframes expand {
+  from {
+    font-stretch: 62%;
+    opacity: 0.15;
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wipe-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes wipe-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

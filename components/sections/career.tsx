@@ -14,7 +14,7 @@ const place = (lane: number, from: number, to: number) =>
   lines(lane, from - FIRST + 2, to - FIRST + 2);
 
 const block =
-  "m-px flex flex-col justify-between gap-1 overflow-hidden rounded-sm px-2 py-1.5 text-[0.8125rem] leading-tight xl:py-2";
+  "bar m-px flex flex-col justify-between gap-1 overflow-hidden rounded-sm px-2 py-1.5 text-[0.8125rem] leading-tight xl:py-2";
 const laneName = "pb-2 font-semibold xl:self-center xl:pb-0";
 
 function Entry({

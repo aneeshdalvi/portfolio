@@ -9,7 +9,7 @@ export function Hero() {
       id="top"
       className="grid scroll-mt-14 md:min-h-[min(46rem,calc(100svh-3.5rem))] md:grid-cols-[minmax(0,1fr)_40%]"
     >
-      <div className="relative aspect-[6/5] md:order-2 md:aspect-auto">
+      <div className="intro-portrait relative aspect-[6/5] overflow-hidden md:order-2 md:aspect-auto">
         <Image
           src="/aneesh.jpg"
           alt={`Portrait of ${profile.name}`}
@@ -21,13 +21,13 @@ export function Hero() {
       </div>
 
       <div className="flex flex-col justify-between gap-10 px-5 py-8 md:py-12 md:pr-10 md:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
-        <h1 className="display text-[clamp(3.75rem,10.5vw,10rem)]">
+        <h1 className="intro-name display text-[clamp(3.75rem,10.5vw,10rem)]">
           {firstName}
           <br />
           {rest.join(" ")}
         </h1>
 
-        <div>
+        <div className="intro-text">
           <p className="max-w-[34ch] text-xl leading-snug font-medium text-pretty sm:text-2xl lg:text-[1.75rem]">
             {profile.tagline}
           </p>

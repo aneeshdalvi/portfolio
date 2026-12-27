@@ -15,14 +15,14 @@ const link = "py-2 underline-offset-4 hover:underline";
 
 export function Contact() {
   return (
-    <footer id="contact" className="dark bg-background text-foreground">
+    <footer id="contact" className="contact-band dark bg-background text-foreground">
       <div className="shell pt-16 lg:pt-28">
         <h2 className="max-w-[30ch] text-xl leading-snug font-medium sm:text-2xl">
           Have a role, project, or question in mind?
         </h2>
         <a
           href={`mailto:${profile.email}`}
-          className="display mt-6 block w-fit max-w-full text-[clamp(1.25rem,5.6vw,5.25rem)] leading-tight underline decoration-1 underline-offset-[0.18em] hover:decoration-4"
+          className="contact-expand display mt-6 block w-fit max-w-full text-[clamp(1.25rem,5.6vw,5.25rem)] leading-tight underline decoration-1 underline-offset-[0.18em] hover:decoration-4"
         >
           {profile.email}
         </a>

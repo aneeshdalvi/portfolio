@@ -67,7 +67,7 @@ export function Projects() {
           >
             {project.metric && (
               <p className="md:row-span-2 lg:row-span-1">
-                <span className="display block text-[clamp(4rem,8.5vw,7.5rem)] text-primary">
+                <span className="scroll-expand display block text-[clamp(4rem,8.5vw,7.5rem)] text-primary">
                   {project.metric.value}
                 </span>
                 <span className="mt-3 block font-medium">
