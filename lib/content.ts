@@ -3,13 +3,9 @@
 
 export const profile = {
   name: "Aneesh Dalvi",
-  // Role + both graduate degrees, shown as a divider-separated row in the
-  // hero. Wraps on narrow screens.
-  roles: [
-    "Staff Software Engineer",
-    "MS Software Engineering",
-    "MBA Strategic & Marketing Management",
-  ],
+  role: "Staff Software Engineer",
+  company: { name: "Walmart Global Tech", logo: "/logos/walmart.svg" },
+  degrees: ["MS Software Engineering", "MBA Strategic & Marketing Management"],
   tagline:
     "I build data and AI platforms that help finance and supply-chain teams make faster, more reliable decisions at enterprise scale.",
   location: "Rogers, Arkansas",
@@ -99,6 +95,7 @@ export type ExperienceEntry = {
   from: number;
   to: number;
   org: string;
+  logo: string;
   period: string;
   summary: string;
 };
@@ -107,6 +104,7 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Staff Software Engineer",
     org: "Walmart Global Tech",
+    logo: "/logos/walmart.svg",
     period: "2026–Present",
     from: 2026,
     to: 2027,
@@ -116,6 +114,7 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Senior Software Engineer",
     org: "Walmart Global Tech",
+    logo: "/logos/walmart.svg",
     period: "2024–2026",
     from: 2024,
     to: 2026,
@@ -125,6 +124,7 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Data Engineer 3",
     org: "Walmart Global Tech",
+    logo: "/logos/walmart.svg",
     period: "2020–2024",
     from: 2020,
     to: 2024,
@@ -134,6 +134,7 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Software Engineer",
     org: "LTIMindtree",
+    logo: "/logos/ltimindtree.svg",
     period: "2016–2018",
     from: 2016,
     to: 2018,

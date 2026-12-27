@@ -170,6 +170,9 @@
   .intro-text > :nth-child(3) {
     animation-delay: 0.86s;
   }
+  .intro-text > :nth-child(4) {
+    animation-delay: 0.94s;
+  }
 
   .chat-bubble {
     transform-origin: bottom left;
