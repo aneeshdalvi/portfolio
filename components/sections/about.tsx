@@ -100,19 +100,22 @@ export function About() {
             <SkillGroup label="Business" items={skills.business} />
           </div>
 
-          <Button
-            variant="outline"
-            className="w-fit"
-            render={
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View resume
-              </a>
-            }
-          />
+          {/* Hidden until a real hosted URL exists — no dead links. */}
+          {profile.resumeUrl && (
+            <Button
+              variant="outline"
+              className="w-fit"
+              render={
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View resume
+                </a>
+              }
+            />
+          )}
         </Reveal>
       </div>
     </section>

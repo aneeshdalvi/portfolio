@@ -1,19 +1,22 @@
-// TODO(aneesh): replace every placeholder value below with your real content.
+// Content sourced from Aneesh's master resume (Dec 2026).
+// Anything still needing input is marked TODO(aneesh).
 
 export const profile = {
   name: "Aneesh Dalvi",
   // Dual positioning: engineering depth + business training. Shown side by
   // side in the hero, so keep each one short.
-  roles: ["Software Engineer", "MBA"],
+  roles: ["Staff Software Engineer", "MBA"],
   tagline:
-    "[Placeholder tagline] One line that connects the engineering and the business side — what you build, and the judgment you bring to it.",
-  location: "[Placeholder City, State]",
-  email: "you@example.com", // TODO(aneesh): real contact email
-  resumeUrl: "#", // TODO(aneesh): link to a hosted resume PDF
+    "I build data and AI platforms that help finance and supply-chain teams make faster, more reliable decisions at enterprise scale.",
+  location: "Rogers, Arkansas",
+  email: "aneeshdalvi143@gmail.com",
+  // TODO(aneesh): host your resume PDF somewhere public (Google Drive share
+  // link, or commit it to /public) and put the URL here. The "View resume"
+  // button stays hidden until this is set — it won't render a dead link.
+  resumeUrl: "",
   social: {
     github: "https://github.com/aneeshdalvi",
-    linkedin: "#", // TODO(aneesh): your LinkedIn URL
-    twitter: "#", // TODO(aneesh): optional, remove if unused
+    linkedin: "https://www.linkedin.com/in/aneeshdalvi",
   },
 };
 
@@ -22,35 +25,49 @@ export type Project = {
   description: string;
   tech: string[];
   date: string;
-  href: string;
+  // Optional: the Walmart platforms below are internal systems with no
+  // public demo or repo, so the card renders the name as plain text rather
+  // than a link that goes nowhere.
+  href?: string;
   repoHref?: string;
 };
 
-// TODO(aneesh): replace with your real projects (3-6 is plenty).
+// The FIRST entry renders as the large featured tile.
 export const projects: Project[] = [
   {
-    name: "[Placeholder Project One]",
-    description: "One or two sentences on the problem this solved and your role in it.",
-    tech: ["TypeScript", "Next.js", "Postgres"],
+    name: "Allocation Platform",
+    description:
+      "Multi-agent AI platform on LangGraph that lets finance teams query, answer, and visualize the impact of simulations run against Walmart's allocation engines across financial reporting workflows.",
+    tech: ["Python", "LangGraph", "LLMs", "GCP"],
     date: "2026",
-    href: "#",
-    repoHref: "#",
   },
   {
-    name: "[Placeholder Project Two]",
-    description: "One or two sentences on the problem this solved and your role in it.",
-    tech: ["Python", "FastAPI"],
-    date: "2025",
-    href: "#",
-    repoHref: "#",
+    name: "Helix",
+    description:
+      "Configuration-driven platform that cut engineering development time by 50% and accelerated market onboarding for Walmart and Sam's Club allocation workflows.",
+    tech: ["Java", "Spring Boot", "Spark", "Airflow"],
+    date: "2024—2026",
   },
   {
-    name: "[Placeholder Project Three]",
-    description: "One or two sentences on the problem this solved and your role in it.",
-    tech: ["React", "Tailwind"],
-    date: "2025",
-    href: "#",
-    repoHref: "#",
+    name: "DataGate",
+    description:
+      "End-to-end audit versioning system that improved traceability of financial source data and drove a 100% reduction in business-reported discrepancies.",
+    tech: ["Spring Boot", "React", "BigQuery"],
+    date: "2024—2026",
+  },
+  {
+    name: "Serverless Spark ETL Redesign",
+    description:
+      "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration — $750K annual savings, 50% faster execution, and ~20 hours of daily pipeline runtime eliminated.",
+    tech: ["Spark", "GCP", "DataProc", "BigQuery"],
+    date: "2020—2024",
+  },
+  {
+    name: "SLA Prediction & Data Quality",
+    description:
+      "Two ML systems for pipeline reliability: a predictive model forecasting daily SLA misses at 90% accuracy, and an ARIMA-based detector surfacing outliers in daily sales data.",
+    tech: ["Python", "ARIMA", "Spark"],
+    date: "2020—2024",
   },
 ];
 
@@ -61,20 +78,34 @@ export type ExperienceEntry = {
   summary: string;
 };
 
-// TODO(aneesh): replace with your real corporate experience, most recent
-// first. Lead each summary with scope and impact, not responsibilities.
 export const experience: ExperienceEntry[] = [
   {
-    role: "[Placeholder Role]",
-    org: "[Placeholder Company]",
-    period: "2024 — Present",
-    summary: "What you owned, the scale you operated at, and the measurable impact.",
+    role: "Staff Software Engineer",
+    org: "Walmart Global Tech",
+    period: "2026 — Present",
+    summary:
+      "Architecting a multi-agent AI allocation platform for finance teams, and scaling DataGate's file processing from 5 MB to 250 MB per file with streaming support.",
   },
   {
-    role: "[Placeholder Role]",
-    org: "[Placeholder Company]",
-    period: "2022 — 2024",
-    summary: "What you owned, the scale you operated at, and the measurable impact.",
+    role: "Senior Software Engineer",
+    org: "Walmart Global Tech",
+    period: "2024 — 2026",
+    summary:
+      "Built Helix and DataGate, led the Allocation Engine migration onto Helix, and shipped reusable orchestration components and data APIs adopted by 50+ downstream teams.",
+  },
+  {
+    role: "Data Engineer 3",
+    org: "Walmart Global Tech",
+    period: "2020 — 2024",
+    summary:
+      "Delivered $750K in annual savings through a serverless Spark and GPU ETL redesign, migrated Global Finance workflows to GCP, and led two ML projects including SLA failure prediction at 90% accuracy.",
+  },
+  {
+    role: "Software Engineer",
+    org: "LTIMindtree",
+    period: "2016 — 2018",
+    summary:
+      "Built educational CRM web applications for a government client and delivered three proofs of concept for the CX Cloud team, including a text and voice chatbot integrated with Oracle Sales Cloud.",
   },
 ];
 
@@ -86,43 +117,50 @@ export type EducationEntry = {
   detail?: string;
 };
 
-// TODO(aneesh): replace with your real degrees, most recent first.
 export const education: EducationEntry[] = [
   {
     degree: "MBA",
-    field: "[Placeholder concentration]",
-    institution: "[Placeholder University]",
-    period: "[20XX — 20XX]",
-    detail: "Optional: honors, relevant coursework, or a leadership role.",
+    field: "Strategic Management",
+    institution: "University of the Cumberlands",
+    period: "2023 — 2026",
+    // TODO(aneesh): the master resume said 4.0/4.0 but you flagged that as
+    // wrong — add the correct GPA here, or leave it off entirely.
   },
   {
-    degree: "[Placeholder B.S./B.E.]",
-    field: "[Placeholder major]",
-    institution: "[Placeholder University]",
-    period: "[20XX — 20XX]",
+    degree: "M.S.",
+    field: "Computer Software Engineering",
+    institution: "Arizona State University",
+    period: "2018 — 2020",
+    detail: "Ira A. Fulton Schools of Engineering · CGPA 3.91 / 4.0",
+  },
+  {
+    degree: "B.E.",
+    field: "Computer Engineering",
+    institution: "University of Mumbai (VESIT)",
+    period: "2012 — 2016",
   },
 ];
 
 // Split deliberately: the two columns are the point — they make the
 // engineer/MBA combination legible at a glance.
-// TODO(aneesh): trim/expand both lists to your actual skill set.
 export const skills = {
   engineering: [
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Node.js",
-    "Python",
-    "PostgreSQL",
-    "AWS",
+    "Python, Java, Scala, SQL",
+    "Apache Spark, Kafka, Airflow",
+    "LangChain, LangGraph, RAG",
+    "Spring Boot, React, Node.js",
+    "BigQuery, Postgres, Cassandra",
+    "GCP, Azure, AWS",
+    "Kubernetes, Docker, Terraform",
   ],
   business: [
-    "Product Strategy",
-    "Stakeholder Management",
-    "Financial Modeling",
-    "Go-to-Market",
+    "Strategic Management",
+    "Technical Strategy & Cost Modeling",
+    "Stakeholder Partnership",
+    "Cross-functional Leadership",
+    "Mentorship & Team Development",
   ],
 };
 
 export const about =
-  "[Placeholder bio] Two or three sentences on who you are and the throughline between the engineering and the business work — the kind of problems you're drawn to and why the combination matters.";
+  "I'm a Staff Software Engineer at Walmart Global Tech, where I design data and AI platforms that process billions of records a day for global finance, supply chain, and business operations. Over eight years I've worked across ETL at scale, cloud migrations, and — most recently — agentic AI systems and self-healing data pipelines. The MBA is the other half of how I work: I frame architecture decisions through cost, risk, and speed, so engineering execution and business priorities stay part of the same conversation.";

@@ -14,8 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aneesh Dalvi",
-  description: "Portfolio of Aneesh Dalvi — projects, experience, and contact.",
+  title: "Aneesh Dalvi — Staff Software Engineer",
+  description:
+    "Staff Software Engineer at Walmart Global Tech building data and AI platforms at enterprise scale. MBA in Strategic Management.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
