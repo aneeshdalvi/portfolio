@@ -100,8 +100,8 @@ export type ExperienceEntry = {
   // Shown in brackets after the name, e.g. when a company has renamed.
   orgNote?: string;
   logo: string;
-  // Used on the blue timeline when the normal logo would clash with it.
-  logoOnBlue?: string;
+  // Used on the coloured timeline blocks when the normal logo would clash.
+  logoOnColor?: string;
   period: string;
   summary: string;
 };
@@ -142,7 +142,7 @@ export const experience: ExperienceEntry[] = [
     org: "LTIMindtree",
     orgNote: "now LTM",
     logo: "/logos/ltm.svg",
-    logoOnBlue: "/logos/ltm-white.svg",
+    logoOnColor: "/logos/ltm-white.svg",
     period: "2016–2018",
     from: 2016,
     to: 2018,
@@ -157,6 +157,8 @@ export type EducationEntry = {
   from: number;
   to: number;
   institution: string;
+  logo: string;
+  logoOnColor: string;
   period: string;
   detail?: string;
 };
@@ -166,6 +168,8 @@ export const education: EducationEntry[] = [
     degree: "MBA",
     field: "Strategic Management & Marketing Management",
     institution: "University of the Cumberlands",
+    logo: "/logos/cumberlands.svg",
+    logoOnColor: "/logos/cumberlands-light.svg",
     period: "2023–2026",
     from: 2023,
     to: 2026,
@@ -176,6 +180,8 @@ export const education: EducationEntry[] = [
     degree: "M.S.",
     field: "Computer Software Engineering",
     institution: "Arizona State University",
+    logo: "/logos/asu.svg",
+    logoOnColor: "/logos/asu-light.svg",
     period: "2018–2020",
     from: 2018,
     to: 2020,
@@ -185,6 +191,8 @@ export const education: EducationEntry[] = [
     degree: "B.E.",
     field: "Computer Engineering",
     institution: "University of Mumbai (VESIT)",
+    logo: "/logos/mumbai.png",
+    logoOnColor: "/logos/mumbai-light.png",
     period: "2012–2016",
     from: 2012,
     to: 2016,

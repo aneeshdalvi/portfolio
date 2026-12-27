@@ -83,7 +83,7 @@ export function Career() {
                 }
               >
                 <Image
-                  src={entry.logoOnBlue ?? entry.logo}
+                  src={entry.logoOnColor ?? entry.logo}
                   alt=""
                   width={18}
                   height={18}
@@ -100,7 +100,16 @@ export function Career() {
               className={`${block} bg-study text-white`}
             >
               <span className="font-semibold">{entry.degree}</span>
-              <span>{entry.institution}</span>
+              <span className="flex items-center gap-1.5 text-xs tracking-tight">
+                <Image
+                  src={entry.logoOnColor}
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="h-5 w-auto shrink-0"
+                />
+                {entry.institution}
+              </span>
             </div>
           ))}
         </div>
@@ -143,7 +152,14 @@ export function Career() {
                   period={entry.period}
                 >
                   <p>{entry.field}</p>
-                  <p className="mt-3 text-muted-foreground">
+                  <p className="mt-3 flex items-center gap-2 text-muted-foreground">
+                    <Image
+                      src={entry.logo}
+                      alt=""
+                      width={28}
+                      height={28}
+                      className="h-7 w-auto"
+                    />
                     {entry.institution}
                   </p>
                   {entry.detail && (
