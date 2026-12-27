@@ -24,7 +24,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`dark scroll-smooth ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      {/* suppressHydrationWarning: browser extensions (password managers,
+          Grammarly, etc.) inject style/class attrs onto <body> before React
+          hydrates, which otherwise logs a false-positive mismatch in dev.
+          Only suppresses this one element's attributes, not its children. */}
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>
