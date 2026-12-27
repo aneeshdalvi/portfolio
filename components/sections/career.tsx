@@ -15,7 +15,7 @@ const place = (lane: number, from: number, to: number) =>
   lines(lane, from - FIRST + 2, to - FIRST + 2);
 
 const block =
-  "bar relative m-px flex flex-col justify-between gap-1 overflow-hidden rounded-sm px-2 py-1.5 text-[0.8125rem] leading-tight max-[359px]:text-xs xl:py-2";
+  "bar relative m-px flex flex-col justify-between gap-1 overflow-hidden rounded-sm px-1.5 py-1.5 sm:px-2 text-[0.8125rem] leading-tight max-[359px]:text-xs xl:py-2";
 const laneName = "pb-2 font-semibold xl:self-center xl:pb-0";
 
 function Entry({
@@ -78,7 +78,7 @@ export function Career() {
               <span
                 className={
                   entry.to - entry.from > 1
-                    ? "flex flex-wrap items-center gap-x-1.5 gap-y-0.5"
+                    ? "flex flex-wrap items-center gap-x-1 gap-y-0.5 text-xs tracking-tight"
                     : "absolute right-2 bottom-1.5 xl:bottom-2"
                 }
               >
@@ -87,7 +87,7 @@ export function Career() {
                   alt=""
                   width={18}
                   height={18}
-                  className="h-4.5 w-auto shrink-0"
+                  className="h-4 w-auto shrink-0"
                 />
                 {entry.to - entry.from > 1 && entry.org}
               </span>
