@@ -25,12 +25,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
     url: siteUrl,
     siteName: "Aneesh Dalvi",
     type: "website",
+    locale: "en_US",
     images: [ogImage],
   },
   twitter: {
