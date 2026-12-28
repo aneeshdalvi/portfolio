@@ -1,0 +1,282 @@
+.track {
+  background: var(--card);
+}
+
+.stage {
+  position: sticky;
+  top: 3.5rem;
+}
+.track[data-pinned="true"]::after {
+  content: "";
+  display: block;
+  height: 120svh;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 40% 55%;
+  column-gap: 5%;
+  grid-template-rows: 1fr auto;
+  align-content: center;
+  padding-block: clamp(2rem, 6svh, 5rem);
+  min-height: calc(100svh - 3.5rem);
+}
+.copy {
+  align-self: center;
+  display: grid;
+  gap: clamp(1rem, 4svh, 3rem);
+}
+.copy h3 {
+  font-size: clamp(2.2rem, 4.3vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-stretch: 103%;
+}
+.copy h3 + p {
+  margin-top: 1.25rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+  max-width: 37ch;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+.nav {
+  grid-area: 2/1;
+  margin-top: 2rem;
+}
+.nav button {
+  cursor: pointer;
+  display: grid;
+  text-align: left;
+  padding-block: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--muted-foreground);
+}
+.nav button span {
+  font-size: 0.8rem;
+}
+.nav button:is(:hover, [aria-pressed="true"]) {
+  color: var(--primary);
+  font-weight: 600;
+}
+.art {
+  grid-area: 1/2/3/3;
+  align-self: center;
+  height: clamp(34rem, 78svh, 47rem);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, min(3.3vw, 5svh), 3.5rem);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(#ffffff24 1px, transparent 1.25px) 0 0 / 22px 22px,
+    var(--primary);
+  color: white;
+}
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+.total span {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.chart,
+.review {
+  flex: 1;
+  margin: 2.6rem 0 1.6rem;
+  min-height: 0;
+}
+.chart {
+  display: grid;
+  grid-template-columns: 1fr clamp(8.5rem, 15vw, 13rem);
+  gap: 1rem;
+}
+.chart svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.labels {
+  position: relative;
+  font-size: clamp(0.86rem, 1.4vw, 1.125rem);
+  font-variant-numeric: tabular-nums;
+}
+.labels::before {
+  content: "Profit";
+  position: absolute;
+  top: -1.5rem;
+  right: 0;
+  font-size: 0.8rem;
+}
+.labels li {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.1;
+  transform: translateY(-50%);
+}
+.labels strong {
+  text-align: right;
+  font-weight: 600;
+}
+.labels small {
+  display: block;
+  font-size: 0.8em;
+  margin-top: 0.1rem;
+}
+.review {
+  display: grid;
+  align-items: center;
+  margin-block: 1rem;
+}
+.review > div {
+  background: var(--background);
+  color: var(--foreground);
+  border-radius: 0.75rem;
+}
+.drivers {
+  background: #0003;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0.25rem;
+  border-radius: 0.6rem;
+}
+.drivers button {
+  font-weight: 500;
+  cursor: pointer;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  min-height: 2.75rem;
+  border-radius: 0.4rem;
+}
+.drivers button[aria-pressed="true"] {
+  color: var(--primary);
+  background: white;
+}
+.drivers button:focus-visible {
+  outline-color: white;
+}
+@media (max-width: 47.99rem) {
+  .layout {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    padding-block: 1rem;
+    align-content: center;
+  }
+  .copy {
+    gap: 0.65rem;
+    padding-bottom: 1rem;
+  }
+  .copy h3 {
+    font-size: clamp(1.75rem, 7.7vw, 2.4rem);
+  }
+  .copy h3 + p {
+    font-size: 1rem;
+    margin-top: 0.65rem;
+    line-height: 1.35;
+    max-width: 54ch;
+  }
+  .art {
+    grid-area: 2/1;
+    height: clamp(23rem, 50svh, 30rem);
+    padding: 1rem;
+    border-radius: 0.875rem;
+  }
+  .total {
+    font-size: 2rem;
+  }
+  .total span {
+    font-size: 0.9rem;
+  }
+  .chart {
+    grid-template-columns: 1fr 7.8rem;
+    gap: 0.5rem;
+    margin: 1.7rem 0 1rem;
+  }
+  .labels {
+    font-size: 0.84rem;
+  }
+  .labels::before {
+    font-size: 0.75rem;
+    top: -1.25rem;
+  }
+  .drivers button {
+    font-size: 0.8rem;
+  }
+  .nav {
+    grid-area: 3/1;
+    margin-top: 1rem;
+  }
+  .nav button {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 47rem) {
+  .layout {
+    padding-block: 0.5rem;
+  }
+  .copy {
+    gap: 0.4rem;
+    padding-bottom: 0.6rem;
+  }
+  .copy h3 {
+    font-size: 1.6rem;
+  }
+  .copy h3 + p {
+    font-size: 0.94rem;
+    margin-top: 0.45rem;
+  }
+  .nav {
+    margin-top: 0.65rem;
+  }
+  .nav button {
+    display: block;
+    padding-block: 0.8rem;
+  }
+  .nav button span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .layout {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .review > div {
+    animation: arrive 0.35s ease-out;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@media (scripting: none) {
+  .nav,
+  .drivers,
+  .copy {
+    display: none;
+  }
+  .layout {
+    display: block;
+    min-height: auto;
+  }
+  .art {
+    margin-top: 1rem;
+  }
+}
+@media print {
+  .track[data-pinned="true"]::after {
+    display: none;
+  }
+}

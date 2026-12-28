@@ -5,15 +5,8 @@ export const profile = {
   name: "Aneesh Dalvi",
   role: "Staff Software Engineer",
   company: { name: "Walmart Global Tech", logo: "/logos/walmart.svg" },
-  degrees: [
-    { name: "MS Computer Software Engineering", logo: "/logos/asu.svg" },
-    {
-      name: "MBA Strategic & Marketing Management",
-      logo: "/logos/cumberlands.svg",
-    },
-  ],
   tagline:
-    "I build data and AI platforms that help finance and supply-chain teams make faster, more reliable decisions at enterprise scale.",
+    "I build data and AI platforms that process billions of records a day for finance and supply chain teams.",
   location: "Rogers, Arkansas",
   // Shown in the hero and above the contact email. Set to "" to hide it.
   availability: "Open to roles globally",
@@ -58,8 +51,8 @@ export const projects: Project[] = [
   {
     name: "Helix",
     description:
-      "Configuration-driven platform that accelerated market onboarding for Walmart and Sam's Club allocation workflows.",
-    metric: { value: "50%", label: "less engineering development time" },
+      "I built Helix so teams could bring new markets into Walmart and Sam's Club allocation workflows by changing configuration instead of writing new pipelines.",
+    metric: { value: "50%", label: "less development time" },
     scene: "config",
     tech: ["Python", "Spark", "Airflow"],
     date: "2024–2026",
@@ -67,7 +60,7 @@ export const projects: Project[] = [
   {
     name: "DataGate",
     description:
-      "End-to-end audit versioning system that improved traceability of financial source data.",
+      "I built a version history for financial data so teams could trace a change back to its source.",
     metric: {
       value: "100%",
       label: "reduction in business-reported discrepancies",
@@ -82,7 +75,7 @@ export const projects: Project[] = [
       "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration. Execution is 50% faster, with about 20 hours of daily pipeline runtime eliminated.",
     metric: { value: "$750K", label: "saved every year" },
     scene: "parallel",
-    tech: ["Spark", "GCP", "DataProc", "BigQuery"],
+    tech: ["Spark", "GCP", "Dataproc", "BigQuery"],
     date: "2023–2024",
   },
   {
@@ -110,6 +103,7 @@ export type ExperienceEntry = {
   logoOnColor?: string;
   period: string;
   summary: string;
+  detail?: string;
 };
 
 export const experience: ExperienceEntry[] = [
@@ -131,7 +125,7 @@ export const experience: ExperienceEntry[] = [
     from: 2024,
     to: 2026,
     summary:
-      "Built Helix and DataGate, led the Allocation Engine migration onto Helix, and shipped reusable orchestration components and data APIs adopted by 50+ downstream teams.",
+      "Built Helix and DataGate, led the Allocation Engine migration onto Helix, and shipped reusable orchestration components and data APIs for downstream teams.",
   },
   {
     role: "Data Engineer 3",
@@ -142,6 +136,8 @@ export const experience: ExperienceEntry[] = [
     to: 2024,
     summary:
       "Delivered $750K in annual savings through a serverless Spark and GPU ETL redesign, migrated Global Finance workflows to GCP, and led two ML projects including SLA failure prediction at 90% accuracy.",
+    detail:
+      "Managed pipelines that processed billions of sales records into a single source of truth for financial reports used by Walmart leadership.",
   },
   {
     role: "Software Engineer",
@@ -205,28 +201,39 @@ export const education: EducationEntry[] = [
   },
 ];
 
-// Split deliberately: the two columns are the point — they make the
-// engineer/MBA combination legible at a glance.
-export const skills = {
-  engineering: [
-    "Python, Java, Scala, SQL",
-    "Apache Spark, Kafka, Airflow",
-    "LangChain, LangGraph, RAG",
-    "Spring Boot, React, Node.js",
-    "BigQuery, Postgres, Cassandra",
-    "GCP, Azure, AWS",
-    "Kubernetes, Docker, Terraform",
-  ],
-  business: [
-    "Strategic Management",
-    "Technical Strategy & Cost Modeling",
-    "Stakeholder Partnership",
-    "Cross-functional Leadership",
-    "Mentorship & Team Development",
-  ],
-};
-
 export const about = [
-  "I'm a Staff Software Engineer at Walmart Global Tech, where I design data and AI platforms that process billions of records a day for global finance, supply chain, and business operations. Over eight years I've worked across ETL at scale, cloud migrations, and most recently agentic AI systems and self-healing data pipelines.",
-  "The MBA is the other half of how I work: I frame architecture decisions through cost, risk, and speed, so engineering execution and business priorities stay part of the same conversation.",
+  "I’ve spent eight years building software. At Walmart, I built the pipelines behind financial reports for leadership. Now I design AI agents that help finance teams test how new rules shift costs across departments.",
+  "My MBA shapes how I compare designs. I weigh running costs, the risk of failure, and how soon teams can use what we build.",
+  "I want to lead data and AI teams, set technical direction, and mentor engineers to make those trade-offs with confidence.",
+];
+
+export const skills = [
+  { label: "Languages", items: "Python, Java, Scala, SQL" },
+  {
+    label: "Data platforms",
+    items: "Apache Spark, Kafka, Airflow, BigQuery, Postgres, Cassandra",
+  },
+  { label: "AI", items: "LangGraph, LangChain, RAG" },
+  { label: "Applications", items: "Spring Boot, React, Node.js" },
+  {
+    label: "Infrastructure",
+    items: "GCP, Azure, AWS, Kubernetes, Docker, Terraform",
+  },
+  {
+    label: "Strategy",
+    items: "Strategic management, cost modeling, technical strategy",
+  },
+  {
+    label: "Leadership",
+    items:
+      "Cross-functional leadership, stakeholder partnerships, mentorship and team development",
+  },
+  {
+    label: "Marketing",
+    items: "Customer segmentation, product positioning, product adoption",
+  },
+  {
+    label: "Project management",
+    items: "Scope planning, risk management, cross-team coordination",
+  },
 ];

@@ -1,61 +1,55 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import type { Scene } from "@/lib/content";
 
-// Small drawings of what each project does. The markup is the finished
-// picture; the scene-* classes in globals.css animate up to it.
+// All drawings are complete without animation. Each interval is a fraction
+// of the same scroll timeline, so reversing direction unwinds the drawing.
+function interval(start: number, end: number) {
+  return { "--start": start + "%", "--end": end + "%" } as CSSProperties;
+}
 
-const at = (delay: number, duration?: number) =>
-  ({
-    "--delay": `${delay}s`,
-    ...(duration && { "--duration": `${duration}s` }),
-  }) as CSSProperties;
-
-const text = "fill-foreground text-[13px] font-medium";
-const quiet = "#b5b2a8";
-
-/** Each line of one config file generates a whole pipeline. */
 function ConfigScene() {
   return (
     <>
-      <text x="16" y="24" className={text}>
+      <text x="18" y="30">
         One config
       </text>
-      <text x="172" y="24" className={text}>
-        Many pipelines
+      <text x="170" y="30">
+        Market pipelines
       </text>
-      <rect x="16" y="38" width="96" height="126" rx="5" fill="#fff" />
-      {[59, 101, 143].map((y, row) => {
-        const start = 0.2 + row * 0.65;
+      <rect x="18" y="48" width="103" height="136" rx="7" fill="white" />
+      {["A", "B", "C"].map((id, i) => {
+        const y = 75 + i * 41;
         return (
-          <g key={y}>
-            <rect x="28" y={y - 4} width="26" height="8" rx="2" fill={quiet} />
-            <rect
-              x="60"
-              y={y - 4}
-              width="40"
-              height="8"
-              rx="2"
-              className="scene-grow fill-primary"
-              style={at(start, 0.3)}
-            />
+          <g key={id}>
+            <text x="31" y={y + 4} className="scene-code">
+              market_{id}
+            </text>
             <path
-              d={`M112 ${y}H296`}
+              d={`M121 ${y}H306`}
+              className="scene-draw"
               pathLength={1}
-              className="scene-draw stroke-primary"
-              strokeWidth="2"
-              style={at(start + 0.25, 0.6)}
+              style={interval(4 + i * 9, 24 + i * 9)}
             />
-            {[182, 239, 296].map((x, i) => (
-              <circle
+            {[185, 243, 301].map((x, j) => (
+              <g
                 key={x}
-                cx={x}
-                cy={y}
-                r="10"
-                className="scene-pop fill-primary"
-                style={at(start + 0.42 + i * 0.13, 0.4)}
-              />
+                className="scene-pop"
+                style={interval(9 + i * 9 + j * 6, 16 + i * 9 + j * 6)}
+              >
+                <rect
+                  x={x - 12}
+                  y={y - 12}
+                  width="24"
+                  height="24"
+                  rx="6"
+                  fill="var(--primary)"
+                />
+                <path
+                  d={`M${x - 5} ${y} l3 3 7 -7`}
+                  stroke="white"
+                  strokeWidth="2"
+                />
+              </g>
             ))}
           </g>
         );
@@ -64,198 +58,143 @@ function ConfigScene() {
   );
 }
 
-/** Every change makes a new version, and can be traced back to the first. */
 function VersionsScene() {
-  const sheets = [
-    { x: 16, changed: -1 },
-    { x: 118, changed: 1 },
-    { x: 220, changed: 3 },
-  ];
   return (
     <>
-      {sheets.map(({ x, changed }, i) => (
-        <g key={x} className="scene-pop" style={at(0.1 + i * 0.5, 0.5)}>
-          <text x={x} y="24" className={text}>
+      <text x="18" y="30">
+        Financial record history
+      </text>
+      {[18, 128, 238].map((x, i) => (
+        <g key={x} className="scene-pop" style={interval(i * 10, i * 10 + 10)}>
+          <rect x={x} y="50" width="84" height="100" rx="6" fill="white" />
+          <text x={x + 12} y="72">
             v{i + 1}
           </text>
-          <rect x={x} y="34" width="84" height="96" rx="5" fill="#fff" />
-          {[50, 70, 90, 110].map((y, row) => (
+          {[0, 1, 2].map((row) => (
             <rect
-              key={y}
+              key={row}
               x={x + 12}
-              y={y}
-              width={[60, 48, 56, 40][row]}
+              y={86 + row * 18}
+              width={[46, 60, 35][row]}
               height="8"
               rx="2"
-              fill={row === changed ? "var(--primary)" : quiet}
+              fill={row === i - 1 ? "var(--primary)" : "#cfcdc6"}
             />
           ))}
         </g>
       ))}
       <path
-        d="M262 130V152H58V130"
+        d="M280 150v19q0 8 -8 8H68q-8 0 -8 -8v-17m-5 6 5-6 5 6"
+        className="scene-draw"
         pathLength={1}
-        className="scene-draw stroke-primary"
-        strokeWidth="2"
-        style={at(1.6, 0.9)}
+        style={interval(29, 48)}
       />
-      {[262, 160, 58].map((x, i) => (
-        <circle
-          key={x}
-          cx={x}
-          cy={i === 1 ? 152 : 130}
-          r="5"
-          className="scene-pop fill-primary"
-          style={at(1.55 + i * 0.42, 0.3)}
-        />
-      ))}
+      <circle cx="280" cy="150" r="4" fill="var(--primary)" />
+      <text x="170" y="198" textAnchor="middle" className="scene-code">
+        Trace to source
+      </text>
     </>
   );
 }
 
-/** Both runs share a clock: the redesign finishes in half the time. */
 function ParallelScene() {
   return (
     <>
-      <text x="16" y="28" className={text}>
-        Before
+      <text x="18" y="32">
+        Original pipeline
       </text>
+      <rect x="18" y="48" width="304" height="28" rx="4" fill="white" />
       <rect
-        x="16"
-        y="38"
-        width="288"
-        height="26"
-        rx="3"
-        fill={quiet}
+        x="18"
+        y="48"
+        width="304"
+        height="28"
+        rx="4"
+        fill="#93918a"
         className="scene-run"
-        style={at(0.2, 2.4)}
+        style={interval(1, 47)}
       />
-      <text x="16" y="98" className={text}>
-        After
+      <text x="18" y="111">
+        Serverless Spark + GPU
       </text>
-      {[108, 123, 138, 153].map((y) => (
+      {[128, 144, 160, 176].map((y) => (
         <rect
           key={y}
-          x="16"
+          x="18"
           y={y}
-          width="144"
-          height="11"
+          width="176"
+          height="10"
           rx="3"
-          className="scene-run fill-primary"
-          style={at(0.2, 1.2)}
+          fill="var(--primary)"
+          className="scene-run"
+          style={interval(1, 28)}
         />
       ))}
-      <text
-        x="174"
-        y="141"
-        className={`scene-pop ${text}`}
-        style={at(1.4, 0.4)}
-      >
-        Half the time
-      </text>
+      <g className="scene-pop" style={interval(28, 39)}>
+        <text x="214" y="153" className="scene-number">
+          ~20 hrs
+        </text>
+        <text x="215" y="174">
+          saved daily
+        </text>
+      </g>
     </>
   );
 }
 
-/** Daily values against their expected range, with the outlier flagged. */
 function ForecastScene() {
   return (
     <>
-      <path
-        d="M16 96C60 74 92 74 130 90S214 118 250 98S290 74 304 72V112C290 114 286 118 250 138S168 146 130 130S60 114 16 136Z"
-        fill="#fff"
-      />
-      <text x="16" y="168" className={text}>
-        Expected range
+      <text x="18" y="31">
+        Pipeline completion time
+      </text>
+      <path d="M18 90H322" stroke="#706d67" strokeDasharray="4 4" />
+      <text x="18" y="79" className="scene-code">
+        SLA deadline
       </text>
       <path
-        d="M16 118 40 104 64 98 88 90 112 104 136 106 160 120 184 118 208 40 232 124 256 112 280 100 304 90"
+        d="M18 156L46 142 73 156 100 119 127 140 154 128 181 138 208 111"
+        className="scene-draw"
         pathLength={1}
-        className="scene-draw stroke-primary"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-        style={at(0.2, 1.8)}
+        style={interval(0, 27)}
       />
-      <circle
-        cx="208"
-        cy="40"
-        r="6"
-        className="scene-pop fill-primary"
-        style={at(1.35, 0.35)}
-      />
-      <circle
-        cx="208"
-        cy="40"
-        r="14"
-        fill="none"
-        className="scene-pop stroke-primary"
-        strokeWidth="2"
-        style={at(1.5, 0.6)}
-      />
-      <text
-        x="230"
-        y="44"
-        className={`scene-pop ${text}`}
-        style={at(1.7, 0.4)}
-      >
-        Outlier
+      <g className="scene-run" style={interval(27, 40)}>
+        <path
+          d="M208 111L235 118 262 105 289 59 316 108"
+          stroke="var(--primary)"
+          strokeWidth="2.5"
+          strokeDasharray="5 3"
+        />
+      </g>
+      <g className="scene-pop" style={interval(36, 48)}>
+        <circle cx="289" cy="59" r="13" fill="var(--primary)" opacity=".16" />
+        <circle cx="289" cy="59" r="5" fill="var(--primary)" />
+        <text x="268" y="64" textAnchor="end">
+          Miss predicted
+        </text>
+      </g>
+      <text x="18" y="189" className="scene-code">
+        Actual
+      </text>
+      <text x="316" y="189" textAnchor="end" className="scene-code">
+        Forecast
       </text>
     </>
   );
 }
 
-const scenes: Record<Scene, () => React.ReactNode> = {
+const scenes = {
   config: ConfigScene,
   versions: VersionsScene,
   parallel: ParallelScene,
   forecast: ForecastScene,
 };
 
-// Longest scene, so a replay never cuts one short.
-const LENGTH = 2800;
-
 export function ProjectScene({ scene }: { scene: Scene }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const startedAt = useRef(0);
-  // 0 is waiting for the first view; each later number is one playthrough.
-  const [run, setRun] = useState(0);
   const Drawing = scenes[scene];
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        startedAt.current = Date.now();
-        setRun(1);
-      },
-      { threshold: 0.6 },
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  function replay() {
-    if (run === 0 || Date.now() - startedAt.current < LENGTH) return;
-    startedAt.current = Date.now();
-    setRun(run + 1);
-  }
-
   return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      onPointerEnter={replay}
-      onClick={replay}
-      className="rounded-md bg-secondary p-3"
-    >
-      <svg
-        key={run}
-        viewBox="0 0 320 180"
-        fill="none"
-        className="scene w-full"
-        data-playing={run > 0 || undefined}
-      >
+    <div aria-hidden="true" className="scene rounded-2xl">
+      <svg viewBox="0 0 340 212" fill="none" className="w-full">
         <Drawing />
       </svg>
     </div>

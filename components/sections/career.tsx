@@ -43,7 +43,7 @@ export function Career() {
     <section id="career" className="bg-secondary">
       <div className="shell py-16 lg:py-24">
         <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
-          Work and study, side by side
+          Career &amp; education
         </h2>
 
         {/* Hidden from screen readers: the lists below carry the same facts. */}
@@ -114,10 +114,12 @@ export function Career() {
           ))}
         </div>
 
-        <div className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-24">
+        <div className="mt-10 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-24">
           <div>
-            <h3 className="text-2xl font-semibold tracking-tight">Experience</h3>
-            <ol className="mt-6">
+            <h3 className="text-2xl font-semibold tracking-tight">
+              Experience
+            </h3>
+            <ol className="career-path mt-6">
               {experience.map((entry) => (
                 <Entry
                   key={entry.period}
@@ -135,9 +137,10 @@ export function Career() {
                     {entry.org}
                     {entry.orgNote && ` (${entry.orgNote})`}
                   </p>
-                  <p className="mt-3 max-w-[62ch] leading-relaxed text-pretty text-muted-foreground">
-                    {entry.summary}
-                  </p>
+                  <div className="mt-3 max-w-[62ch] space-y-2 leading-relaxed text-pretty text-muted-foreground">
+                    <p>{entry.summary}</p>
+                    {entry.detail && <p>{entry.detail}</p>}
+                  </div>
                 </Entry>
               ))}
             </ol>
