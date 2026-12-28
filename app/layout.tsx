@@ -9,10 +9,38 @@ const archivo = Archivo({
   axes: ["wdth"],
 });
 
+const title = "Aneesh Dalvi | Staff Software Engineer";
+const description =
+  "Staff Software Engineer at Walmart Global Tech building data and AI platforms at enterprise scale. MBA in Strategic Management.";
+const siteUrl = "https://aneeshdalvi.vercel.app";
+const ogImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Aneesh Dalvi, Staff Software Engineer at Walmart Global Tech",
+  type: "image/png",
+};
+
 export const metadata: Metadata = {
-  title: "Aneesh Dalvi | Staff Software Engineer",
-  description:
-    "Staff Software Engineer at Walmart Global Tech building data and AI platforms at enterprise scale. MBA in Strategic Management.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    siteName: "Aneesh Dalvi",
+    type: "website",
+    locale: "en_US",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [ogImage],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
