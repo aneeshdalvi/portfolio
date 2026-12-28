@@ -1,18 +1,9 @@
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { HeroSpotlight } from "@/components/hero-spotlight";
 import { profile } from "@/lib/content";
-
-const highlights = [
-  { value: "$750K", label: "Annual savings", href: "#parallel" },
-  {
-    value: "100%",
-    label: "Fewer business-reported discrepancies",
-    href: "#versions",
-  },
-  { value: "50%", label: "Less development time", href: "#config" },
-];
+import { Highlights } from "@/components/highlights";
 
 const greeting = "Hi, I’m";
 const pause = 3;
@@ -119,25 +110,7 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="border-y">
-        <div className="shell grid grid-cols-3 gap-3 py-6 md:gap-10 md:py-9">
-          {highlights.map(({ value, label, href }) => (
-            <a
-              key={value}
-              href={href}
-              className="group flex flex-col gap-2 sm:border-l sm:pl-6 sm:first:border-0 sm:first:pl-0 md:pl-10"
-            >
-              <span className="flex items-center gap-2 text-[clamp(1.6rem,6.8vw,3.5rem)] leading-none font-semibold tracking-[-.05em] text-primary">
-                {value}
-                <ArrowDownRight className="hidden size-5 transition-transform group-hover:translate-x-1 group-hover:translate-y-1 sm:block" />
-              </span>
-              <span className="text-sm leading-tight font-medium text-pretty max-[359px]:text-xs md:text-lg">
-                {label}
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
+      <Highlights />
     </section>
   );
 }
