@@ -1,3 +1,4 @@
+import { PageSpotlight } from "@/components/page-spotlight";
 import { ContactForm } from "@/components/contact-form";
 import { CopyEmail } from "@/components/copy-email";
 import { profile } from "@/lib/content";
@@ -26,7 +27,8 @@ const socialLinks = [
 
 export function Contact() {
   return (
-    <footer id="contact" className="contact-band dark bg-background text-foreground">
+    <footer id="contact" className="contact-band relative isolate dark bg-background text-foreground">
+        <PageSpotlight />
       <div className="shell pt-16 lg:pt-28">
         {profile.availability && (
           <p className="mb-4 flex items-center gap-2.5 text-lg font-medium">

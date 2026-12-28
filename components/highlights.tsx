@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSpotlight } from "@/components/page-spotlight";
 import { ArrowDownRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -61,7 +62,8 @@ export function Highlights() {
   }, []);
 
   return (
-    <div className="border-y" ref={row}>
+    <div className="relative isolate border-y" ref={row}>
+        <PageSpotlight />
       <div className="shell grid grid-cols-3 gap-3 py-6 md:gap-10 md:py-9">
         {highlights.map(({ value, prefix, suffix, label, href }) => (
           <a

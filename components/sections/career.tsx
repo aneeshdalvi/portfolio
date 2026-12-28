@@ -1,3 +1,4 @@
+import { PageSpotlight } from "@/components/page-spotlight";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { education, experience } from "@/lib/content";
@@ -40,7 +41,8 @@ function Entry({
 
 export function Career() {
   return (
-    <section id="career" className="bg-secondary">
+    <section id="career" className="relative isolate bg-secondary">
+        <PageSpotlight />
       <div className="shell py-16 lg:py-24">
         <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
           Career &amp; education
