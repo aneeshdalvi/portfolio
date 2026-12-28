@@ -6,10 +6,14 @@
   position: sticky;
   top: 3.5rem;
 }
-.track[data-pinned="true"]::after {
-  content: "";
-  display: block;
-  height: 120svh;
+/* Reserve the runway on first paint too; only remove it when measurement
+   says the panel can't pin (or when motion is reduced / scripting is off). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .track:not([data-pinned="false"])::after {
+    content: "";
+    display: block;
+    height: 120svh;
+  }
 }
 
 .layout {
@@ -43,6 +47,20 @@
 .nav {
   grid-area: 2/1;
   margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.steps {
+  flex: 1;
+  min-width: 0;
+}
+.chapterButtons {
+  display: flex;
+}
+.chapterButtons button {
+  flex: 1;
+  min-width: 0;
 }
 .nav button {
   cursor: pointer;
@@ -220,11 +238,11 @@
 }
 @media (max-width: 47.99rem) and (max-height: 47rem) {
   .layout {
-    padding-block: 0.5rem;
+    padding-block: 0.25rem;
   }
   .copy {
-    gap: 0.4rem;
-    padding-bottom: 0.6rem;
+    gap: 0.35rem;
+    padding-bottom: 0.25rem;
   }
   .copy h3 {
     font-size: 1.6rem;
@@ -234,7 +252,7 @@
     margin-top: 0.45rem;
   }
   .nav {
-    margin-top: 0.65rem;
+    margin-top: 0.4rem;
   }
   .nav button {
     display: block;
@@ -242,6 +260,100 @@
   }
   .nav button span {
     display: none;
+  }
+}
+/* Short windows: shrink to fit, so the panel can still pin and animate. */
+@media (min-width: 48rem) and (max-height: 44rem) {
+  .layout {
+    padding-block: 1rem;
+  }
+  .copy {
+    gap: 1rem;
+  }
+  .copy h3 {
+    font-size: clamp(1.75rem, min(4.3vw, 7.5svh), 3.25rem);
+  }
+  .copy h3 + p {
+    font-size: 1rem;
+    margin-top: 0.75rem;
+  }
+  .nav {
+    margin-top: 0.75rem;
+  }
+  .nav button {
+    padding-block: 0.5rem;
+  }
+  .art {
+    height: clamp(23rem, calc(100svh - 5.5rem), 34rem);
+    padding: 1.25rem 1.5rem;
+  }
+  .total {
+    font-size: 2.75rem;
+  }
+  .chart {
+    margin: 1.9rem 0 1rem;
+  }
+  .labels {
+    font-size: 0.86rem;
+  }
+  .review {
+    margin-block: 0.5rem;
+  }
+  .review p {
+    padding-block: 0.5rem;
+  }
+  .review p + div {
+    padding-block: 0.5rem;
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 41rem) {
+  .copy h3 {
+    font-size: 1.45rem;
+  }
+  .copy h3 + p {
+    font-size: 0.85rem;
+  }
+  .art {
+    height: 20rem;
+    padding: 0.75rem;
+  }
+  .total {
+    font-size: 1.6rem;
+  }
+  .chart {
+    margin: 1.4rem 0 0.5rem;
+  }
+  .labels {
+    font-size: 0.78rem;
+  }
+  /* No room for a second line; profit and its change stay. */
+  .labels li > span small {
+    display: none;
+  }
+  .labels li {
+    line-height: 1;
+  }
+  .labels li strong small {
+    margin-top: 0;
+    font-size: 0.75em;
+  }
+  .review {
+    margin-block: 0.5rem;
+  }
+  .review p {
+    padding-block: 0.4rem;
+  }
+  .review p + div {
+    padding-block: 0.4rem;
+  }
+}
+/* Smallest phones: the date and tool list give way to the demo. */
+@media (max-width: 47.99rem) and (max-height: 37rem) {
+  .copy > p:last-child {
+    display: none;
+  }
+  .art {
+    height: 18rem;
   }
 }
 @media (prefers-reduced-motion: reduce), print {
@@ -276,7 +388,7 @@
   }
 }
 @media print {
-  .track[data-pinned="true"]::after {
+  .track::after {
     display: none;
   }
 }

@@ -6,6 +6,7 @@
 
 @theme inline {
   --color-study: var(--study);
+  --color-available: var(--available);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-archivo), system-ui, sans-serif;
@@ -47,6 +48,8 @@
   --primary-foreground: #ffffff;
   /* Study track on the career timeline, and the copied confirmation. */
   --study: #0b7348;
+  /* Availability status dot (brightened for the dark closing band). */
+  --available: var(--study);
   --secondary: #e9e7e1;
   --secondary-foreground: #0a0a0b;
   --muted: #e9e7e1;
@@ -66,6 +69,8 @@
   --foreground: #f7f6f3;
   --primary: #f7f6f3;
   --primary-foreground: #0a0a0b;
+  --study: #3ecf8e;
+  --available: #3ecf8e;
   --muted: #232326;
   --muted-foreground: #a9a7a1;
   --destructive: #ff8f85;
@@ -80,7 +85,9 @@
   }
   html {
     @apply font-sans;
-    scroll-padding-top: 4rem;
+    /* Match the sticky bar height so anchored sections and the pinned
+       Allocation Platform panel land flush under the header. */
+    scroll-padding-top: 3.5rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -96,7 +103,7 @@
   }
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
