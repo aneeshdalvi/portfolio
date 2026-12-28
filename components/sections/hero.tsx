@@ -42,6 +42,9 @@ export function Hero() {
                 {profile.availability}
               </p>
             )}
+            <p className="mb-2 text-xl leading-none font-medium tracking-tight md:mb-3 md:text-[min(2.25vw,1.875rem)]">
+              Hi, I&apos;m
+            </p>
             <h1
               aria-label={profile.name}
               className="intro-name font-bold tracking-[-0.06em]"
