@@ -34,7 +34,7 @@ export function Contact() {
           <p className="mb-4 flex items-center gap-2.5 text-lg font-medium">
             <span
               aria-hidden="true"
-              className="size-2.5 rounded-full bg-[#3ecf8e]"
+              className="size-2.5 rounded-full bg-available"
             />
             {profile.availability}
           </p>
@@ -44,7 +44,7 @@ export function Contact() {
         </h2>
         <a
           href={`mailto:${profile.email}`}
-          className="contact-expand display mt-6 block w-fit max-w-full text-[clamp(1.25rem,5.6vw,5.25rem)] leading-tight underline decoration-1 underline-offset-[0.18em] hover:decoration-4"
+          className="contact-expand display mt-6 block w-fit max-w-full text-[clamp(1.25rem,5.6vw,5.25rem)] leading-tight break-words underline decoration-1 underline-offset-[0.18em] hover:decoration-4"
         >
           {profile.email}
         </a>
