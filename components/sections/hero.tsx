@@ -40,9 +40,14 @@ function TypedText({ text, start = 0 }: { text: string; start?: number }) {
 }
 
 export function Hero() {
+  // Fills the first screen, so the next section doesn't peek in below.
   return (
-    <section id="top" aria-label="Introduction">
-      <div className="relative isolate">
+    <section
+      id="top"
+      aria-label="Introduction"
+      className="flex min-h-[calc(100svh-3.5rem)] flex-col"
+    >
+      <div className="relative isolate flex grow flex-col justify-center">
         <PageSpotlight />
         <div className="shell hero-layout">
           <HeroPortrait name={profile.name} />
@@ -51,7 +56,7 @@ export function Hero() {
               <p className="mb-4 flex items-center gap-2 text-sm font-medium md:mb-8 md:text-base">
                 <span
                   aria-hidden="true"
-                  className="size-2 rounded-full bg-study ring-4 ring-study/10"
+                  className="size-2 rounded-full bg-available ring-4 ring-available/10"
                 />
                 {profile.availability}
               </p>

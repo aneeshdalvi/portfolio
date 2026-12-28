@@ -23,6 +23,12 @@ const drivers = [
   { name: "Floor space", shares: [34, 24, 20, 11, 6, 5] },
 ];
 const chapters = ["Question", "Impact", "Review"];
+// Each chapter owns an equal third of the scroll runway, so the progress
+// line lines up with the chapter buttons. The middle two land in the middle
+// of their chapter; the last leaves a little runway after it.
+const chapterStarts = [1 / 3, 2 / 3];
+const jumpTargets = [0, 0.5, 5 / 6];
+const animationStart = 0.07;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
 // Each ribbon connects a slice of the common pool to the same amount
@@ -49,7 +55,9 @@ function useStoryProgress() {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
-  const [pinned, setPinned] = useState(false);
+  // null before measuring: CSS reserves the runway on first paint so the
+  // page doesn't shift once the pinned state is known.
+  const [pinned, setPinned] = useState<boolean | null>(null);
 
   useEffect(() => {
     const container = track.current!;
@@ -99,8 +107,9 @@ function useStoryProgress() {
   function jump(index: number) {
     const container = track.current!;
     const panel = stage.current!;
+    const target = jumpTargets[index];
     if (!pinned) {
-      setProgress(index / 2);
+      setProgress(target);
       panel.scrollIntoView({ block: "start" });
       return;
     }
@@ -108,7 +117,7 @@ function useStoryProgress() {
       container.getBoundingClientRect().top -
       parseFloat(getComputedStyle(panel).top);
     window.scrollBy({
-      top: start + ((container.offsetHeight - panel.offsetHeight) * index) / 2,
+      top: start + (container.offsetHeight - panel.offsetHeight) * target,
       behavior: "smooth",
     });
   }
@@ -119,10 +128,16 @@ export function AllocationDemo({ project }: { project: Project }) {
   const { track, stage, progress, pinned, jump } = useStoryProgress();
   const [driver, setDriver] = useState(1);
   const [hover, setHover] = useState<number | null>(null);
-  const chapter = progress < 0.36 ? 0 : progress < 0.79 ? 1 : 2;
+  const chapter = progress < chapterStarts[0] ? 0 : progress < chapterStarts[1] ? 1 : 2;
   const target = drivers[driver];
   const basis = target.name.toLowerCase();
-  const t = clamp((progress - 0.07) / 0.29);
+  // Finish the chart transition exactly as the first chapter ends.
+  const t = clamp((progress - animationStart) / (chapterStarts[0] - animationStart));
+  // Before halfway through the transition the chart still shows the baseline
+  // (sales), so the segmented control highlights that same basis.
+  const shownDriver = t < 0.5 ? 0 : driver;
+  const totalLabel =
+    t === 0 ? "starting from sales" : t < 1 ? "reallocating…" : `by ${basis}`;
   const ribbons = flows(target.shares, t * t * (3 - 2 * t));
   const changes = target.shares.map((cost, i) => drivers[0].shares[i] - cost);
   const up = changes.indexOf(Math.max(...changes));
@@ -160,7 +175,7 @@ export function AllocationDemo({ project }: { project: Project }) {
                 </div>
               ))}
             </div>
-            <p className="hidden text-sm text-muted-foreground md:block">
+            <p className="text-xs leading-snug text-muted-foreground md:text-sm">
               {project.date} · {project.tech.join(", ")}
             </p>
           </div>
@@ -174,10 +189,7 @@ export function AllocationDemo({ project }: { project: Project }) {
               <span>Simulation · Sample data</span>
             </div>
             <div className={styles.total}>
-              $100K{" "}
-              <span>
-                {t === 0 ? "by sales" : t < 1 ? "reallocating…" : `by ${basis}`}
-              </span>
+              $100K <span>{totalLabel}</span>
             </div>
             {chapter < 2 ? (
               <div
@@ -265,7 +277,7 @@ export function AllocationDemo({ project }: { project: Project }) {
                 <button
                   type="button"
                   key={name}
-                  aria-pressed={i === (t < 0.5 ? 0 : driver)}
+                  aria-pressed={i === shownDriver}
                   onClick={() => {
                     if (i) setDriver(i);
                     jump(i ? 1 : 0);
@@ -278,31 +290,33 @@ export function AllocationDemo({ project }: { project: Project }) {
           </div>
 
           <div className={styles.nav}>
-            <div className="h-0.5 bg-border">
-              <div
-                className="h-full origin-left bg-primary"
-                style={{ transform: `scaleX(${0.06 + progress * 0.94})` }}
-              />
+            <div className={styles.steps}>
+              <div className="h-0.5 bg-border" aria-hidden="true">
+                <div
+                  className="h-full origin-left bg-primary"
+                  style={{ transform: `scaleX(${progress})` }}
+                />
+              </div>
+              <div className={styles.chapterButtons}>
+                {chapters.map((label, i) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => jump(i)}
+                    aria-pressed={i === chapter}
+                  >
+                    <span>0{i + 1}</span> {label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="flex items-center justify-between gap-2">
-              {chapters.map((label, i) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => jump(i)}
-                  aria-pressed={i === chapter}
-                >
-                  <span>0{i + 1}</span> {label}
-                </button>
-              ))}
-              <a
-                href="#more-work"
-                aria-label="Skip to more work"
-                className="inline-flex items-center gap-1 py-3 text-sm hover:text-primary"
-              >
-                {chapter === 2 ? "More" : "Skip"} <ArrowDown size={15} />
-              </a>
-            </div>
+            <a
+              href="#more-work"
+              aria-label="Skip to more work"
+              className="inline-flex shrink-0 items-center gap-1 py-3 text-sm hover:text-primary"
+            >
+              {chapter === 2 ? "More" : "Skip"} <ArrowDown size={15} />
+            </a>
           </div>
         </div>
       </div>
