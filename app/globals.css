@@ -197,7 +197,7 @@
     position: relative;
     animation: type-letter 1ms step-end var(--start) backwards;
   }
-  .name-letter:not(:last-child)::after {
+  .name-letter:not(.intro-name .name-letter:last-child)::after {
     content: "";
     position: absolute;
     left: calc(100% + 0.035em);
@@ -318,7 +318,7 @@
   font-size: clamp(2.7rem, 12vw, 5rem);
   line-height: 0.97;
 }
-.name-letter:last-child {
+.intro-name .name-letter:last-child {
   color: var(--primary);
 }
 @keyframes type-letter {

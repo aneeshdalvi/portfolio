@@ -14,6 +14,39 @@ const highlights = [
   { value: "50%", label: "Less development time", href: "#config" },
 ];
 
+const greeting = "Hi, I’m";
+const pause = 3;
+
+function TypedText({ text, start = 0 }: { text: string; start?: number }) {
+  return (
+    <span aria-hidden="true">
+      {Array.from(text).map((letter, index, letters) =>
+        letter === " " ? (
+          " "
+        ) : (
+          <span
+            key={index}
+            className="name-letter"
+            style={
+              {
+                "--index": start + index,
+                "--beats":
+                  index === letters.length - 1
+                    ? pause
+                    : letters[index + 1] === " "
+                      ? 2
+                      : 1,
+              } as CSSProperties
+            }
+          >
+            {letter}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 export function Hero() {
   return (
     <section id="top" aria-label="Introduction">
@@ -43,32 +76,17 @@ export function Hero() {
               </p>
             )}
             <p className="mb-2 text-xl leading-none font-medium tracking-tight md:mb-3 md:text-[min(2.25vw,1.875rem)]">
-              Hi, I&apos;m
+              <span className="sr-only">{greeting}</span>
+              <TypedText text={greeting} />
             </p>
             <h1
               aria-label={profile.name}
               className="intro-name font-bold tracking-[-0.06em]"
             >
-              <span aria-hidden="true">
-                {Array.from(profile.name + ".").map((letter, index, letters) =>
-                  letter === " " ? (
-                    " "
-                  ) : (
-                    <span
-                      key={index}
-                      className="name-letter"
-                      style={
-                        {
-                          "--index": index,
-                          "--beats": letters[index + 1] === " " ? 2 : 1,
-                        } as CSSProperties
-                      }
-                    >
-                      {letter}
-                    </span>
-                  ),
-                )}
-              </span>
+              <TypedText
+                text={profile.name + "."}
+                start={greeting.length + pause - 1}
+              />
             </h1>
           </div>
           <div className="hero-details">
