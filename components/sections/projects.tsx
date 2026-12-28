@@ -1,3 +1,4 @@
+import { PageSpotlight } from "@/components/page-spotlight";
 import { AllocationDemo } from "@/components/allocation-demo";
 import { ProjectScene } from "@/components/project-scene";
 import { projects } from "@/lib/content";
@@ -8,7 +9,9 @@ export function Projects() {
   return (
     <section id="projects" aria-label="Work">
       <AllocationDemo project={featured} />
-      <div id="more-work" className="shell pt-12 pb-16 lg:pt-20">
+      <div id="more-work" className="relative isolate pt-12 pb-16 lg:pt-20">
+        <PageSpotlight />
+        <div className="shell">
         <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
           More platform work
         </h2>
@@ -57,6 +60,7 @@ export function Projects() {
             {project.scene && <ProjectScene scene={project.scene} />}
           </article>
         ))}
+        </div>
       </div>
     </section>
   );

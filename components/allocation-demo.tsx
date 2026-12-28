@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSpotlight } from "@/components/page-spotlight";
 import { ArrowDown, GitPullRequest } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/content";
@@ -139,7 +140,8 @@ export function AllocationDemo({ project }: { project: Project }) {
 
   return (
     <div ref={track} className={styles.track} data-pinned={pinned}>
-      <div ref={stage} className={styles.stage}>
+      <div ref={stage} className={`isolate ${styles.stage}`}>
+        <PageSpotlight />
         <div className={`shell ${styles.layout}`}>
           <div className={styles.copy}>
             <h2 className="flex items-center gap-2.5 text-base font-semibold tracking-tight lg:text-xl">

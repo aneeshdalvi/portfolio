@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { HeroSpotlight } from "@/components/hero-spotlight";
+import { HeroPortrait } from "@/components/hero-portrait";
+import { PageSpotlight } from "@/components/page-spotlight";
 import { profile } from "@/lib/content";
 import { Highlights } from "@/components/highlights";
 
@@ -42,20 +43,9 @@ export function Hero() {
   return (
     <section id="top" aria-label="Introduction">
       <div className="relative isolate">
-        <HeroSpotlight />
+        <PageSpotlight />
         <div className="shell hero-layout">
-          <div className="intro-portrait relative">
-            <div className="absolute inset-0 overflow-hidden rounded-2xl">
-              <Image
-                src="/aneesh.jpg"
-                alt={`Portrait of ${profile.name}`}
-                fill
-                preload
-                sizes="(min-width: 768px) 34vw, 104px"
-                className="object-cover object-[50%_24%]"
-              />
-            </div>
-          </div>
+          <HeroPortrait name={profile.name} />
           <div className="hero-identity">
             {profile.availability && (
               <p className="mb-4 flex items-center gap-2 text-sm font-medium md:mb-8 md:text-base">
