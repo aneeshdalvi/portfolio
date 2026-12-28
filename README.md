@@ -6,9 +6,9 @@ Personal portfolio of a Staff Software Engineer building data and AI platforms.
 
 ## Highlights
 
-- **Allocation Platform walkthrough:** a what-if question runs through impact analysis, a P&L simulation and a pull request, shown in an interactive chart. It is scripted with sample numbers, with no live model or company data.
-- **Project drawings:** each project has a small animation of what it does.
-- **Career timeline:** work and study, to scale, side by side.
+- **Allocation Platform walkthrough:** scroll or use the chapter buttons to explore a cost allocation question, a P&L simulation and a proposed rule change. It is scripted with sample numbers, with no live model or company data.
+- **Project drawings:** each illustration follows scroll position and reverses as you scroll back.
+- **Career timeline:** work and study side by side on wide screens, with a connected list of roles on smaller screens.
 - **Details:** a cursor spotlight, scroll-driven motion and a header that unfolds from "AD" into the full name.
 
 The layout is mobile-first, and the animations respect the reduced motion setting.
@@ -17,7 +17,7 @@ The layout is mobile-first, and the animations respect the reduced motion settin
 
 - [Next.js](https://nextjs.org) (App Router) and TypeScript
 - [Tailwind CSS](https://tailwindcss.com), with [shadcn/ui](https://ui.shadcn.com) form components
-- Native CSS animations, with no animation library
+- Native CSS scroll timelines and a React-controlled SVG walkthrough
 - Hosted on [Vercel](https://vercel.com)
 
 The site is prerendered and has no backend or database.

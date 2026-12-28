@@ -1,31 +1,23 @@
 "use client";
 
+import { ArrowUpRight, Mail, MapPin, X } from "lucide-react";
+import Image from "next/image";
 import { useRef } from "react";
 import { about, profile, skills } from "@/lib/content";
 
-function SkillGroup({ label, items }: { label: string; items: string[] }) {
-  return (
-    <div>
-      <h3 className="text-lg font-semibold">{label}</h3>
-      <ul className="mt-3 space-y-1.5 text-muted-foreground">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// The "About me" link and the side panel it opens.
 export function AboutPanel({ linkClassName }: { linkClassName: string }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const content = useRef<HTMLDivElement>(null);
 
   return (
     <>
       <button
         type="button"
         aria-haspopup="dialog"
-        onClick={() => ref.current?.showModal()}
+        onClick={() => {
+          ref.current?.showModal();
+          content.current?.scrollTo(0, 0);
+        }}
         className={`cursor-pointer whitespace-nowrap ${linkClassName}`}
       >
         About<span className="max-sm:hidden"> me</span>
@@ -34,47 +26,107 @@ export function AboutPanel({ linkClassName }: { linkClassName: string }) {
       <dialog
         ref={ref}
         aria-labelledby="about-title"
-        // A click on the dialog element itself is a click on the backdrop.
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="about-panel m-0 ml-auto h-dvh max-h-none w-full max-w-xl overflow-y-auto overscroll-contain bg-background text-foreground backdrop:bg-black/50"
+        className="about-panel m-0 ml-auto h-dvh max-h-none w-full max-w-[40rem] overflow-hidden bg-background text-foreground backdrop:bg-black/40 backdrop:backdrop-blur-xs"
       >
-        <div className="min-h-full px-6 py-6 sm:px-10">
-          <div className="flex items-center justify-between gap-4">
-            <h2 id="about-title" className="display text-4xl">
+        <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between border-b px-5 py-2 sm:px-9 sm:py-3">
+            <h2
+              id="about-title"
+              className="text-lg font-semibold tracking-tight"
+            >
               About me
             </h2>
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              className="min-h-11 cursor-pointer rounded-md border border-input px-4 font-medium transition-colors hover:bg-foreground hover:text-background"
+              aria-label="Close About me"
+              className="-mr-2 grid size-11 cursor-pointer place-items-center rounded-full transition-colors hover:bg-secondary"
             >
-              Close
+              <X size={22} />
             </button>
           </div>
 
-          <div className="mt-8 space-y-5 text-lg leading-relaxed text-pretty">
-            {about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+          <div
+            ref={content}
+            role="region"
+            aria-label="Profile and skills"
+            tabIndex={0}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:px-9 sm:py-6"
+          >
+            <div className="flex items-center gap-4 sm:gap-6">
+              <Image
+                src="/aneesh.jpg"
+                alt=""
+                width={96}
+                height={96}
+                className="size-18 shrink-0 rounded-full object-cover object-[50%_23%] sm:size-24"
+              />
+              <div>
+                <h3 className="text-3xl leading-none font-bold tracking-[-.05em] sm:text-[2.75rem]">
+                  {profile.name}
+                  <span aria-hidden="true" className="text-primary">
+                    .
+                  </span>
+                </h3>
+                <p className="mt-2 text-sm leading-snug font-medium text-pretty sm:text-base">
+                  {profile.role} at {profile.company.name}
+                </p>
+                <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+                  <MapPin size={14} /> {profile.location}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 space-y-3 text-[1rem] leading-[1.5] text-pretty sm:text-[1.0625rem]">
+              {about.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+
+            <h3 className="mt-6 mb-3 text-xl font-semibold tracking-tight">
+              Skills &amp; tools
+            </h3>
+            <dl className="divide-y border-y">
+              {skills.map(({ label, items }) => (
+                <div
+                  key={label}
+                  className="grid gap-1 py-2.5 text-[0.9375rem] leading-snug min-[370px]:grid-cols-[6.8rem_1fr] min-[370px]:gap-3 sm:grid-cols-[9.5rem_1fr] sm:gap-4 sm:text-base"
+                >
+                  <dt className="font-medium text-primary">{label}</dt>
+                  <dd className="text-pretty text-muted-foreground">{items}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          {/* Hidden until a real hosted URL exists, so there is no dead link. */}
-          {profile.resumeUrl && (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t px-5 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:px-9 sm:py-5">
             <a
-              href={profile.resumeUrl}
+              href={`mailto:${profile.email}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 font-medium text-white transition-colors hover:bg-foreground"
+            >
+              <Mail size={18} /> Email me
+            </a>
+            <a
+              href={profile.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-block rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground"
+              className="inline-flex min-h-11 items-center gap-1 font-medium hover:text-primary"
             >
-              View resume
+              LinkedIn <ArrowUpRight size={17} />
             </a>
-          )}
-
-          <div className="mt-10 grid gap-10 border-t pt-8 pb-6 sm:grid-cols-2">
-            <SkillGroup label="Engineering" items={skills.engineering} />
-            <SkillGroup label="Business" items={skills.business} />
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1 font-medium hover:text-primary"
+              >
+                Résumé <ArrowUpRight size={17} />
+              </a>
+            )}
           </div>
         </div>
       </dialog>

@@ -1,100 +1,62 @@
 import { AllocationDemo } from "@/components/allocation-demo";
 import { ProjectScene } from "@/components/project-scene";
-import { projects, type Project } from "@/lib/content";
-
-function ProjectName({ project }: { project: Project }) {
-  // Internal work has no public URL, so it renders as plain text.
-  if (!project.href) return project.name;
-  return (
-    <a
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="underline underline-offset-4"
-    >
-      {project.name}
-    </a>
-  );
-}
-
-function ProjectMeta({ project }: { project: Project }) {
-  return (
-    <>
-      <p>{project.tech.join(", ")}</p>
-      <p className="tabular-nums">{project.date}</p>
-      {project.repoHref && (
-        <a
-          href={project.repoHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4"
-        >
-          Source on GitHub
-        </a>
-      )}
-    </>
-  );
-}
+import { projects } from "@/lib/content";
 
 export function Projects() {
   const [featured, ...rest] = projects;
 
   return (
     <section id="projects" aria-label="Work">
-      <div className="bg-primary text-primary-foreground">
-        <div className="shell py-14 lg:py-20">
-          <AllocationDemo>
-            <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
-              <ProjectName project={featured} />
-            </h2>
-            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-pretty">
-              {featured.description}
-            </p>
-            <div className="mt-4 text-white/85">
-              <ProjectMeta project={featured} />
-            </div>
-          </AllocationDemo>
-        </div>
-      </div>
-
-      <div className="shell py-10 lg:py-16">
+      <AllocationDemo project={featured} />
+      <div id="more-work" className="shell pt-12 pb-16 lg:pt-20">
+        <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+          More platform work
+        </h2>
+        <p className="mt-4 mb-8 text-muted-foreground">
+          Internal systems at Walmart Global Tech. Diagrams use illustrative
+          data.
+        </p>
         {rest.map((project) => (
           <article
             key={project.name}
-            className="grid gap-x-10 gap-y-7 border-b py-10 md:grid-cols-2 lg:grid-cols-3 lg:py-12"
+            id={project.scene}
+            className="grid items-center gap-x-[6%] gap-y-7 border-t py-10 md:grid-cols-[40%_54%] lg:py-16"
           >
-            {project.metric && (
-              <p>
-                <span className="scroll-expand display block text-[clamp(4rem,7.4vw,6.75rem)] text-primary">
-                  {project.metric.value}
-                </span>
-                <span className="mt-3 block font-medium">
-                  {project.metric.label}
-                </span>
-              </p>
-            )}
-            <div className="md:row-span-2 lg:row-span-1">
-              <h3 className="text-2xl font-semibold tracking-tight">
-                <ProjectName project={project} />
+            <div>
+              {project.metric && (
+                <p className="mb-6">
+                  <span className="scroll-expand display block text-[clamp(3.8rem,6vw,6rem)] text-primary">
+                    {project.metric.value}
+                  </span>
+                  <span className="mt-2 block font-medium">
+                    {project.metric.label}
+                  </span>
+                </p>
+              )}
+              <h3 className="text-2xl font-semibold tracking-tight lg:text-3xl">
+                {project.href ? (
+                  <a className="underline" href={project.href}>
+                    {project.name}
+                  </a>
+                ) : (
+                  project.name
+                )}
               </h3>
-              <p className="mt-3 max-w-[56ch] leading-relaxed text-pretty text-muted-foreground">
+              <p className="mt-3 max-w-[50ch] leading-relaxed text-pretty text-muted-foreground lg:text-lg">
                 {project.description}
               </p>
-              <div className="mt-5 text-[0.9375rem] text-muted-foreground">
-                <ProjectMeta project={project} />
-              </div>
+              <p className="mt-5 text-sm text-muted-foreground">
+                {project.date} · {project.tech.join(", ")}
+              </p>
+              {project.repoHref && (
+                <a className="underline" href={project.repoHref}>
+                  Source on GitHub
+                </a>
+              )}
             </div>
-            {project.scene && (
-              <div className="md:col-start-1 md:row-start-2 lg:col-start-3 lg:row-start-1">
-                <ProjectScene scene={project.scene} />
-              </div>
-            )}
+            {project.scene && <ProjectScene scene={project.scene} />}
           </article>
         ))}
-        <p className="pt-8 text-muted-foreground">
-          All five are internal Walmart Global Tech systems, so there are no
-          public demos or repos to link.
-        </p>
       </div>
     </section>
   );

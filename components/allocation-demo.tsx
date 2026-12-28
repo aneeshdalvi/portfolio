@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { ArrowDown, GitPullRequest } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { Project } from "@/lib/content";
+import styles from "./allocation-demo.module.css";
 
-// A scripted walkthrough of the platform: a question leads to an impact
-// analysis, a simulation and a pull request. No model runs here, and the
-// figures are made up. Every driver's shares sum to 100, so a share is also $K.
+// Scripted example in thousands of dollars. Neither the data nor the diff
+// comes from a live model or Walmart.
 const departments = [
   "Grocery",
   "Apparel",
@@ -13,340 +15,295 @@ const departments = [
   "Pharmacy",
   "Fuel",
 ];
-// Each department's profit in $K before its share of the cost.
 const profitBefore = [118, 66, 54, 62, 71, 29];
 const drivers = [
   { name: "Sales", shares: [38, 14, 12, 16, 13, 7] },
   { name: "Headcount", shares: [30, 22, 14, 10, 20, 4] },
   { name: "Floor space", shares: [34, 24, 20, 11, 6, 5] },
 ];
+const chapters = ["Question", "Impact", "Review"];
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
-const steps = [
-  "Analyzes the impact",
-  "Simulates the new P&L",
-  "Creates the pull request",
-];
-// How long each step shows as running, in ms. The chart moves during the
-// simulation, so that step lasts as long as the chart's animation.
-const IMPACT_TIME = 1000;
-const PULL_REQUEST_TIME = 800;
-
-const DURATION = 650;
-const STAGGER = 45;
-
-// Vertical layout, in percent of the drawing's height. The source sits low to
-// leave room for its label above.
-const FLOW = 62;
-const SOURCE_TOP = 31;
-const GAP = (100 - FLOW) / (departments.length - 1);
-
-function layout(shares: number[]) {
-  // Mid-animation the shares don't quite sum to 100; normalise so the source
-  // keeps a constant height.
-  const total = shares.reduce((sum, share) => sum + share, 0);
-  let source = SOURCE_TOP;
-  let target = 0;
-  return shares.map((share) => {
-    const size = (share / total) * FLOW;
-    const flow = { source, target, size };
-    source += size;
-    target += size + GAP;
-    return flow;
+// Each ribbon connects a slice of the common pool to the same amount
+// on the right, with the gaps between departments spread evenly.
+function flows(target: number[], t: number) {
+  let source = 28;
+  let subtotal = 0;
+  return drivers[0].shares.map((base, i) => {
+    const cost = base + (target[i] - base) * t;
+    const height = cost * 0.44;
+    // Fixed row centers keep smaller departments readable on phones.
+    const center = ((i + 0.5) * 100) / departments.length;
+    const destination = center - height / 2;
+    const path = `M0 ${source} C50 ${source} 50 ${destination} 100 ${destination} v${height} C50 ${destination + height} 50 ${source + height} 0 ${source + height}Z`;
+    source += height;
+    // Round cumulative shares so the displayed costs always total $100K.
+    const displayed = Math.round(subtotal + cost) - Math.round(subtotal);
+    subtotal += cost;
+    return { path, center, cost: displayed };
   });
 }
 
-function ribbon({ source, target, size }: ReturnType<typeof layout>[number]) {
-  return `M0 ${source}C50 ${source} 50 ${target} 100 ${target}V${target + size}C50 ${target + size} 50 ${source + size} 0 ${source + size}Z`;
-}
+function useStoryProgress() {
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [pinned, setPinned] = useState(false);
 
-// Paying less of the shared cost means more profit, dollar for dollar.
-function compare(selected: number, previous: number) {
-  const changes = drivers[selected].shares.map(
-    (share, i) => drivers[previous].shares[i] - share,
-  );
-  return {
-    changes,
-    up: changes.indexOf(Math.max(...changes)),
-    down: changes.indexOf(Math.min(...changes)),
-  };
-}
-
-function describe(selected: number, previous: number | null) {
-  const { name, shares } = drivers[selected];
-  if (previous === null) {
-    const top = shares.indexOf(Math.max(...shares));
-    return `Split by ${name.toLowerCase()}, ${departments[top]} carries the most at $${shares[top]}K.`;
-  }
-  const { up, down, changes } = compare(selected, previous);
-  return `${departments[up]}'s profit rises $${changes[up]}K and ${departments[down]}'s falls $${-changes[down]}K. The total stays the same.`;
-}
-
-export function AllocationDemo({ children }: { children: React.ReactNode }) {
-  const [selected, setSelected] = useState(0);
-  const [previous, setPrevious] = useState<number | null>(null);
-  const [shares, setShares] = useState(drivers[0].shares);
-  const [active, setActive] = useState<number | null>(null);
-  // Steps finished so far; null until the first question is asked.
-  const [done, setDone] = useState<number | null>(null);
-  const [touched, setTouched] = useState(false);
-  const chat = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  function stop() {
-    cancelAnimationFrame(frame.current);
-    clearTimeout(timer.current);
-  }
-  useEffect(() => stop, []);
-
-  // Plays the first question by itself, so the story needs no click.
-  const playIntro = useEffectEvent(() => {
-    if (!touched) select(1);
-  });
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        playIntro();
-      },
-      { threshold: 0.75 },
-    );
-    if (chat.current) observer.observe(chat.current);
-    return () => observer.disconnect();
+    const container = track.current!;
+    const panel = stage.current!;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let offset = 0;
+    function update() {
+      frame = 0;
+      const distance = container.offsetHeight - panel.offsetHeight;
+      if (distance > 0) {
+        setProgress(
+          clamp((offset - container.getBoundingClientRect().top) / distance),
+        );
+      }
+    }
+    function scroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function measure() {
+      offset = parseFloat(getComputedStyle(panel).top);
+      // Never pin a panel that would hide content below a short viewport.
+      const fits = panel.offsetHeight + offset <= window.innerHeight + 1;
+      const enable = fits && !motion.matches;
+      setPinned(enable);
+      window.removeEventListener("scroll", scroll);
+      if (enable) {
+        window.addEventListener("scroll", scroll, { passive: true });
+        scroll();
+      }
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(panel);
+    observer.observe(container);
+    motion.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", measure);
+      motion.removeEventListener("change", measure);
+    };
   }, []);
 
-  function select(index: number) {
-    if (index === selected) return;
-    setPrevious(selected);
-    setSelected(index);
-    stop();
-    const to = drivers[index].shares;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShares(to);
-      setDone(steps.length);
+  function jump(index: number) {
+    const container = track.current!;
+    const panel = stage.current!;
+    if (!pinned) {
+      setProgress(index / 2);
+      panel.scrollIntoView({ block: "start" });
       return;
     }
-    setDone(0);
-    timer.current = setTimeout(() => {
-      setDone(1);
-      simulate(shares, to);
-    }, IMPACT_TIME);
+    const start =
+      container.getBoundingClientRect().top -
+      parseFloat(getComputedStyle(panel).top);
+    window.scrollBy({
+      top: start + ((container.offsetHeight - panel.offsetHeight) * index) / 2,
+      behavior: "smooth",
+    });
   }
+  return { track, stage, progress, pinned, jump };
+}
 
-  function simulate(from: number[], to: number[]) {
-    let start: number | undefined;
-    const step = (now: number) => {
-      start ??= now;
-      const elapsed = now - start;
-      setShares(
-        to.map((value, i) => {
-          const t = Math.min(1, Math.max(0, (elapsed - i * STAGGER) / DURATION));
-          return from[i] + (value - from[i]) * (1 - (1 - t) ** 4);
-        }),
-      );
-      if (elapsed < DURATION + STAGGER * to.length) {
-        frame.current = requestAnimationFrame(step);
-      } else {
-        setDone(2);
-        timer.current = setTimeout(() => setDone(3), PULL_REQUEST_TIME);
-      }
-    };
-    frame.current = requestAnimationFrame(step);
-  }
-
-  const flows = layout(shares);
-  const analysing = done === 0;
-  const result =
-    previous === null || analysing ? null : compare(selected, previous);
-
-  // The two departments named in the answer stand out in the chart.
-  function opacity(i: number) {
-    if (active !== null) return active === i ? 1 : 0.25;
-    if (!result) return 0.6;
-    return i === result.up || i === result.down ? 0.95 : 0.4;
-  }
+export function AllocationDemo({ project }: { project: Project }) {
+  const { track, stage, progress, pinned, jump } = useStoryProgress();
+  const [driver, setDriver] = useState(1);
+  const [hover, setHover] = useState<number | null>(null);
+  const chapter = progress < 0.36 ? 0 : progress < 0.79 ? 1 : 2;
+  const target = drivers[driver];
+  const basis = target.name.toLowerCase();
+  const t = clamp((progress - 0.07) / 0.29);
+  const ribbons = flows(target.shares, t * t * (3 - 2 * t));
+  const changes = target.shares.map((cost, i) => drivers[0].shares[i] - cost);
+  const up = changes.indexOf(Math.max(...changes));
+  const down = changes.indexOf(Math.min(...changes));
+  const titles = [
+    `What if we split costs by ${basis}?`,
+    "Same cost. Different profits.",
+    "From simulation to pull request.",
+  ];
+  const copy = [
+    "I’m building an AI platform for Walmart finance teams. In this example, sales determine how six departments split $100K.",
+    `With ${basis} as the basis, ${departments[up]}'s profit rises $${changes[up]}K and ${departments[down]}'s falls $${-changes[down]}K. Total profit stays the same.`,
+    "The AI agents create a dbt pull request so engineers can review the rule before it goes live.",
+  ];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-      <div>
-        {children}
+    <div ref={track} className={styles.track} data-pinned={pinned}>
+      <div ref={stage} className={styles.stage}>
+        <div className={`shell ${styles.layout}`}>
+          <div className={styles.copy}>
+            <h2 className="flex items-center gap-2.5 text-base font-semibold tracking-tight lg:text-xl">
+              <span className="size-3 rounded-xs bg-primary" />
+              {project.name}
+            </h2>
+            <div className="grid" aria-live="polite" aria-atomic="true">
+              {titles.map((title, i) => (
+                <div
+                  key={i}
+                  className="col-start-1 row-start-1"
+                  style={{ visibility: chapter === i ? "visible" : "hidden" }}
+                >
+                  <h3 className="display">{title}</h3>
+                  <p>{copy[i]}</p>
+                </div>
+              ))}
+            </div>
+            <p className="hidden text-sm text-muted-foreground md:block">
+              {project.date} · {project.tech.join(", ")}
+            </p>
+          </div>
 
-        <div ref={chat} className="mt-10 max-w-md">
-          <p
-            key={selected}
-            className="chat-bubble w-fit rounded-xl rounded-bl-none bg-white px-4 py-3 text-lg leading-snug font-medium text-primary max-[359px]:px-3 max-[359px]:text-[0.9375rem]"
-          >
-            {previous === null
-              ? "How is the cost split today?"
-              : `What if we split it by ${drivers[selected].name.toLowerCase()}?`}
-          </p>
-
-          <ol className="mt-5 space-y-3">
-            {steps.map((step, i) => {
-              const finished = done !== null && i < done;
-              const running = done === i;
-              return (
-                <li key={step} className="flex items-center gap-3 text-lg">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="size-7 shrink-0"
-                    fill="none"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      className={`stroke-white transition-[fill,stroke-opacity] duration-300 ${finished ? "fill-white" : "fill-transparent [stroke-opacity:0.35]"}`}
-                    />
-                    {running && (
-                      <path
-                        d="M12 2a10 10 0 0 1 10 10"
-                        className="origin-center animate-spin stroke-white motion-reduce:animate-none"
-                      />
-                    )}
-                    {finished && (
-                      <path
-                        d="M7.5 12.5 10.8 15.8 16.5 9"
-                        pathLength={1}
-                        className="tick stroke-primary"
-                      />
-                    )}
-                  </svg>
-                  <span
-                    className={`transition-opacity duration-300 ${finished || running ? "font-medium" : "opacity-75"}`}
-                  >
-                    {step}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-
-          <div
-            role="group"
-            aria-label="Ask about splitting the cost by"
-            className="relative mt-7 grid grid-cols-3 rounded-md bg-black/20 p-1"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-sm bg-white transition-transform duration-500 ease-[cubic-bezier(0.2,0.9,0.2,1)] motion-reduce:transition-none"
-              style={{ transform: `translateX(${selected * 100}%)` }}
-            />
-            {drivers.map((driver, index) => (
-              <button
-                key={driver.name}
-                type="button"
-                aria-pressed={index === selected}
-                onClick={() => {
-                  setTouched(true);
-                  select(index);
-                }}
-                className="relative min-h-11 cursor-pointer rounded-sm px-1 font-medium transition-colors duration-300 aria-pressed:text-primary"
+          <noscript>
+            <p>{project.description}</p>
+          </noscript>
+          <div className={styles.art}>
+            <div className="flex items-center justify-between text-sm">
+              <span>Shared cost</span>
+              <span>Simulation · Sample data</span>
+            </div>
+            <div className={styles.total}>
+              $100K{" "}
+              <span>
+                {t === 0 ? "by sales" : t < 1 ? "reallocating…" : `by ${basis}`}
+              </span>
+            </div>
+            {chapter < 2 ? (
+              <div
+                className={styles.chart}
+                onPointerLeave={() => setHover(null)}
               >
-                {driver.name}
-              </button>
-            ))}
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  {ribbons.map(({ path }, i) => (
+                    <path
+                      key={departments[i]}
+                      d={path}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse") setHover(i);
+                      }}
+                      fill="currentColor"
+                      stroke="var(--primary)"
+                      strokeWidth="1"
+                      vectorEffect="non-scaling-stroke"
+                      opacity={
+                        hover !== null
+                          ? i === hover
+                            ? 1
+                            : 0.25
+                          : i === up || i === down
+                            ? 1
+                            : 0.55
+                      }
+                    />
+                  ))}
+                </svg>
+                <ul className={styles.labels}>
+                  {ribbons.map(({ center, cost }, i) => (
+                    <li
+                      key={departments[i]}
+                      style={{ top: `${center}%` }}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse") setHover(i);
+                      }}
+                    >
+                      <span>
+                        {departments[i]}
+                        <small>pays ${cost}K</small>
+                      </span>
+                      <strong>
+                        <span className="sr-only">Profit </span>$
+                        {profitBefore[i] - cost}K
+                        {chapter === 1 && (
+                          <small>
+                            {changes[i] > 0 ? "+" : "−"}${Math.abs(changes[i])}K
+                          </small>
+                        )}
+                      </strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className={styles.review}>
+                <div>
+                  <p className="flex items-center gap-3 border-b p-4 font-semibold sm:p-6">
+                    <GitPullRequest size={22} className="text-primary" />{" "}
+                    Proposed change
+                  </p>
+                  <div className="py-4 font-mono text-sm sm:py-6 sm:text-base">
+                    <p className="bg-red-50 px-5 py-2 text-red-900">
+                      − driver: sales
+                    </p>
+                    <p className="bg-emerald-50 px-5 py-2 text-emerald-900">
+                      + driver: {basis.replace(" ", "_")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+            <div
+              className={styles.drivers}
+              role="group"
+              aria-label="Split cost by"
+            >
+              {drivers.map(({ name }, i) => (
+                <button
+                  type="button"
+                  key={name}
+                  aria-pressed={i === (t < 0.5 ? 0 : driver)}
+                  onClick={() => {
+                    if (i) setDriver(i);
+                    jump(i ? 1 : 0);
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.nav}>
+            <div className="h-0.5 bg-border">
+              <div
+                className="h-full origin-left bg-primary"
+                style={{ transform: `scaleX(${0.06 + progress * 0.94})` }}
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              {chapters.map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => jump(i)}
+                  aria-pressed={i === chapter}
+                >
+                  <span>0{i + 1}</span> {label}
+                </button>
+              ))}
+              <a
+                href="#more-work"
+                aria-label="Skip to more work"
+                className="inline-flex items-center gap-1 py-3 text-sm hover:text-primary"
+              >
+                {chapter === 2 ? "More" : "Skip"} <ArrowDown size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </div>
-
-      <figure>
-      {/* Announced only once the visitor asks something themselves. */}
-      <p
-        aria-live={touched ? "polite" : "off"}
-        className="min-h-[4.2em] max-w-[44ch] text-xl leading-snug font-medium text-pretty sm:min-h-[4.2em] md:min-h-[2.8em] lg:min-h-[4.2em] xl:min-h-[2.8em] sm:text-2xl"
-      >
-        {analysing
-          ? `Finding what a split by ${drivers[selected].name.toLowerCase()} would change.`
-          : describe(selected, previous)}
-      </p>
-
-      <div className="mt-12 flex h-88 gap-3 sm:h-104 sm:gap-4">
-        <div className="relative min-w-0 flex-1">
-          <p className="absolute top-0 left-0 leading-tight">
-            <span className="text-2xl font-semibold tracking-tight">$100K</span>
-            <br />
-            shared cost
-          </p>
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="flow-draw size-full overflow-visible"
-            aria-hidden="true"
-          >
-            {flows.map((flow, i) => (
-              <g
-                key={departments[i]}
-                onPointerEnter={() => setActive(i)}
-                onPointerLeave={() => setActive(null)}
-              >
-                <path
-                  d={ribbon(flow)}
-                  fill="#fff"
-                  style={{ fillOpacity: opacity(i) }}
-                  className="stroke-primary transition-[fill-opacity] duration-300"
-                  strokeWidth={1.5}
-                  vectorEffect="non-scaling-stroke"
-                />
-                <rect
-                  x={98.5}
-                  y={flow.target}
-                  width={1.5}
-                  height={flow.size}
-                  fill="#fff"
-                />
-              </g>
-            ))}
-            <rect x={0} y={SOURCE_TOP} width={1.5} height={FLOW} fill="#fff" />
-          </svg>
-        </div>
-        <ul className="flow-labels relative w-32 shrink-0 sm:w-40">
-          <li
-            aria-hidden="true"
-            className="absolute right-0 -top-7 text-sm leading-none"
-          >
-            Profit
-          </li>
-          {departments.map((name, i) => {
-            const change = result?.changes[i] ?? 0;
-            return (
-              <li
-                key={name}
-                style={{ top: `${flows[i].target + flows[i].size / 2}%` }}
-                onPointerEnter={() => setActive(i)}
-                onPointerLeave={() => setActive(null)}
-                className="absolute inset-x-0 flex -translate-y-1/2 justify-between gap-1 leading-none"
-              >
-                <span>
-                  {name}
-                  <span className="mt-0.5 block text-[0.8125rem]">
-                    pays ${Math.round(shares[i])}K
-                  </span>
-                </span>
-                <span className="text-right font-semibold tabular-nums">
-                  <span className="sr-only">, profit </span>$
-                  {Math.round(profitBefore[i] - shares[i])}K
-                  {change !== 0 && (
-                    <span className="mt-0.5 block text-[0.8125rem]">
-                      {change > 0 ? "+" : "−"}${Math.abs(change)}K
-                    </span>
-                  )}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      <figcaption className="mt-8 text-sm text-white/85">
-        A scripted walkthrough with sample numbers, not live AI or company data.
-      </figcaption>
-      </figure>
     </div>
   );
 }
