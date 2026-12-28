@@ -175,8 +175,7 @@ export const education: EducationEntry[] = [
     period: "2023–2026",
     from: 2023,
     to: 2026,
-    // TODO(aneesh): the master resume said 4.0/4.0 but you flagged that as
-    // wrong — add the correct GPA here, or leave it off entirely.
+    detail: "CGPA 3.88 / 4.0",
   },
   {
     degree: "M.S.",
@@ -187,7 +186,7 @@ export const education: EducationEntry[] = [
     period: "2018–2020",
     from: 2018,
     to: 2020,
-    detail: "Ira A. Fulton Schools of Engineering · CGPA 3.91 / 4.0",
+    detail: "CGPA 3.91 / 4.0",
   },
   {
     degree: "B.E.",
@@ -198,6 +197,7 @@ export const education: EducationEntry[] = [
     period: "2012–2016",
     from: 2012,
     to: 2016,
+    detail: "CGPA 7.75 / 10",
   },
 ];
 
