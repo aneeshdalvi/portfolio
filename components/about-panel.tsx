@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowUpRight, Mail, MapPin, X } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
-import { about, profile, skills } from "@/lib/content";
+import { about, profile, recognition, skills, writing } from "@/lib/content";
 
 export function AboutPanel({ linkClassName }: { linkClassName: string }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -29,7 +29,7 @@ export function AboutPanel({ linkClassName }: { linkClassName: string }) {
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
-        className="about-panel m-0 ml-auto h-dvh max-h-none w-full max-w-[40rem] overflow-hidden bg-background text-foreground backdrop:bg-black/40 backdrop:backdrop-blur-xs"
+        className="about-panel m-0 ml-auto h-dvh max-h-none w-full max-w-[40rem] overflow-hidden bg-background text-foreground shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-xs"
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b px-5 py-2 sm:px-9 sm:py-3">
@@ -80,34 +80,111 @@ export function AboutPanel({ linkClassName }: { linkClassName: string }) {
               </div>
             </div>
 
-            <div className="mt-5 space-y-3 text-[1rem] leading-[1.5] text-pretty sm:text-[1.0625rem]">
-              {about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+            <div className="mt-6 space-y-3 leading-relaxed text-pretty sm:text-[1.0625rem] sm:leading-normal">
+              <p className="text-[1.375rem] leading-[1.15] font-semibold tracking-[-.035em] text-balance sm:text-[1.625rem]">
+                {about.headline}
+              </p>
+              <p>{about.background}</p>
+              <p>{about.approach}</p>
+              <p>{about.goal}</p>
             </div>
 
-            <h3 className="mt-6 mb-3 text-xl font-semibold tracking-tight">
-              Skills &amp; tools
-            </h3>
-            <dl className="divide-y border-y">
-              {skills.map(({ label, items }) => (
-                <div
-                  key={label}
-                  className="grid gap-1 py-2.5 text-[0.9375rem] leading-snug min-[370px]:grid-cols-[6.8rem_1fr] min-[370px]:gap-3 sm:grid-cols-[9.5rem_1fr] sm:gap-4 sm:text-base"
+            <div className="mt-5 flex items-center justify-between gap-3 border-t pt-2">
+              <h3 className="text-lg font-semibold tracking-tight">
+                Recognition
+              </h3>
+              <a
+                href={profile.social.honors}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 py-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
+              >
+                <span className="sr-only">View awards on </span>LinkedIn{" "}
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
+            <ul className="space-y-2 text-[.9375rem] sm:text-base">
+              {recognition.map((item) => (
+                <li
+                  key={item.title}
+                  className="flex items-baseline justify-between gap-2 leading-snug"
                 >
-                  <dt className="font-medium text-primary">{label}</dt>
-                  <dd className="text-pretty text-muted-foreground">{items}</dd>
-                </div>
+                  <span className="font-medium">{item.title}</span>
+                  <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
+                    {item.date}
+                  </span>
+                </li>
               ))}
-            </dl>
+            </ul>
+
+            <h3 className="mt-5 mb-2 border-t pt-4 text-lg font-semibold tracking-tight">
+              Writing
+            </h3>
+            <a
+              href={writing.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={writing.title}
+              className="font-medium text-pretty text-primary underline-offset-4 hover:underline"
+            >
+              {writing.label}{" "}
+              <ArrowUpRight size={16} className="inline align-text-bottom" />
+            </a>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {writing.outlet} · {writing.date}
+            </p>
+
+            <details
+              className="group mt-5 scroll-mt-4 border-t"
+              onToggle={({ currentTarget }) => {
+                if (currentTarget.open)
+                  currentTarget.scrollIntoView({ block: "start" });
+              }}
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 pt-4 pb-1 text-lg font-semibold tracking-tight hover:text-primary [&::-webkit-details-marker]:hidden">
+                Skills &amp; tools
+                <Plus
+                  size={19}
+                  className="text-primary group-open:rotate-45 motion-safe:transition-transform"
+                />
+              </summary>
+              <dl className="mt-2 divide-y">
+                {skills.map(({ label, items }) => (
+                  <div
+                    key={label}
+                    className="grid gap-1 py-2.5 text-[0.9375rem] leading-snug min-[370px]:grid-cols-[6.8rem_1fr] min-[370px]:gap-3 sm:grid-cols-[9.5rem_1fr] sm:gap-4 sm:text-base"
+                  >
+                    <dt className="font-medium">{label}</dt>
+                    <dd className="text-pretty text-muted-foreground">
+                      {items}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+
+            <div className="mt-5 flex items-center justify-between gap-3 border-t pt-2">
+              <h3 className="text-lg font-semibold tracking-tight">
+                Recommendations
+              </h3>
+              <a
+                href={profile.social.recommendations}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 py-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
+              >
+                <span className="sr-only">Read recommendations on </span>LinkedIn{" "}
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t px-5 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:px-9 sm:py-5">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t px-5 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] text-sm sm:justify-start sm:gap-x-7 sm:px-9 sm:py-5 sm:text-base">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 font-medium text-white transition-colors hover:bg-foreground"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3 font-medium text-white transition-colors hover:bg-foreground sm:px-5"
             >
-              <Mail size={18} /> Email me
+              <Mail size={18} className="max-[360px]:hidden" /> Email me
             </a>
             <a
               href={profile.social.linkedin}

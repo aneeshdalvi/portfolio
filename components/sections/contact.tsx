@@ -1,6 +1,7 @@
 import { PageSpotlight } from "@/components/page-spotlight";
 import { ContactForm } from "@/components/contact-form";
 import { CopyEmail } from "@/components/copy-email";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/content";
 
 // TODO(aneesh): create a form at https://formspree.io and set
@@ -10,7 +11,7 @@ const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
 // Static rather than `new Date().getFullYear()`: Next's Cache Components
 // reject non-deterministic reads during prerender. Bump yearly.
-const YEAR = 2026;
+const YEAR = 2027;
 
 const socialLinks = [
   {
@@ -27,11 +28,14 @@ const socialLinks = [
 
 export function Contact() {
   return (
-    <footer id="contact" className="contact-band relative isolate dark bg-background text-foreground">
-        <PageSpotlight />
-      <div className="shell pt-16 lg:pt-28">
+    <footer
+      id="contact"
+      className="contact-band relative isolate dark bg-background text-foreground"
+    >
+      <PageSpotlight />
+      <div className="shell pt-14 lg:pt-24">
         {profile.availability && (
-          <p className="mb-4 flex items-center gap-2.5 text-lg font-medium">
+          <p className="mb-6 flex items-center gap-2.5 font-medium">
             <span
               aria-hidden="true"
               className="size-2.5 rounded-full bg-available"
@@ -39,24 +43,25 @@ export function Contact() {
             {profile.availability}
           </p>
         )}
-        <h2 className="max-w-[30ch] text-xl leading-snug font-medium sm:text-2xl">
-          Have a role, project, or question in mind?
+        <h2 className="contact-expand display text-[clamp(2.6rem,7vw,6.5rem)]">
+          Let’s work together.
         </h2>
         <a
           href={`mailto:${profile.email}`}
-          className="contact-expand display mt-6 block w-fit max-w-full text-[clamp(1.25rem,5.6vw,5.25rem)] leading-tight break-words underline decoration-1 underline-offset-[0.18em] hover:decoration-4"
+          className="group mt-5 inline-flex max-w-full items-center gap-2 py-1 text-[clamp(1.125rem,5.15vw,2.5rem)] leading-tight font-medium tracking-tight break-all underline decoration-1 underline-offset-[0.22em] hover:decoration-2"
         >
-          {profile.email}
+          {profile.email}{" "}
+          <ArrowUpRight className="size-[.9em] shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-safe:transition-transform" />
         </a>
         <CopyEmail email={profile.email} />
 
         {FORMSPREE_ID && <ContactForm formId={FORMSPREE_ID} />}
 
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-6 lg:mt-28">
-          <p className="text-muted-foreground">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-6 lg:mt-20">
+          <p className="text-sm text-muted-foreground">
             © {YEAR} {profile.name}, {profile.location}
           </p>
-          <div className="-mr-2.5 flex gap-2">
+          <div className="flex w-full items-center gap-4 sm:w-auto sm:gap-7">
             {socialLinks.map(({ label, href, icon }) => (
               <a
                 key={label}
@@ -65,18 +70,26 @@ export function Contact() {
                 rel="noopener noreferrer"
                 aria-label={label}
                 title={label}
-                className="grid size-11 place-items-center rounded-md transition-colors hover:bg-foreground hover:text-background"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
               >
                 <svg
                   viewBox="0 0 24 24"
-                  className="size-6"
+                  className="size-4"
                   fill="currentColor"
                   aria-hidden="true"
                 >
                   <path d={icon} />
                 </svg>
+                {label}
               </a>
             ))}
+            <a
+              href="#top"
+              aria-label="Back to top"
+              className="ml-auto grid size-11 place-items-center rounded-full border border-foreground/30 transition-colors hover:bg-foreground hover:text-background"
+            >
+              <ArrowUp size={20} />
+            </a>
           </div>
         </div>
       </div>

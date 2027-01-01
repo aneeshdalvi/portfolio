@@ -24,8 +24,7 @@ const drivers = [
 ];
 const chapters = ["Question", "Impact", "Review"];
 // Each chapter owns an equal third of the scroll runway, so the progress
-// line lines up with the chapter buttons. The middle two land in the middle
-// of their chapter; the last leaves a little runway after it.
+// line lines up with the chapter buttons.
 const chapterStarts = [1 / 3, 2 / 3];
 const jumpTargets = [0, 0.5, 5 / 6];
 const animationStart = 0.07;
@@ -148,7 +147,7 @@ export function AllocationDemo({ project }: { project: Project }) {
     "From simulation to pull request.",
   ];
   const copy = [
-    "I’m building an AI platform for Walmart finance teams. In this example, sales determine how six departments split $100K.",
+    "I’m building AI agents that let Walmart finance teams test new rules. Here, six departments split $100K based on sales.",
     `With ${basis} as the basis, ${departments[up]}'s profit rises $${changes[up]}K and ${departments[down]}'s falls $${-changes[down]}K. Total profit stays the same.`,
     "The AI agents create a dbt pull request so engineers can review the rule before it goes live.",
   ];
@@ -160,7 +159,7 @@ export function AllocationDemo({ project }: { project: Project }) {
         <div className={`shell ${styles.layout}`}>
           <div className={styles.copy}>
             <h2 className="flex items-center gap-2.5 text-base font-semibold tracking-tight lg:text-xl">
-              <span className="size-3 rounded-xs bg-primary" />
+              <span className="size-2.5 rounded-full bg-primary" />
               {project.name}
             </h2>
             <div className="grid" aria-live="polite" aria-atomic="true">
@@ -312,10 +311,9 @@ export function AllocationDemo({ project }: { project: Project }) {
             </div>
             <a
               href="#more-work"
-              aria-label="Skip to more work"
               className="inline-flex shrink-0 items-center gap-1 py-3 text-sm hover:text-primary"
             >
-              {chapter === 2 ? "More" : "Skip"} <ArrowDown size={15} />
+              More work <ArrowDown size={15} />
             </a>
           </div>
         </div>

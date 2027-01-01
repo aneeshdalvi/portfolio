@@ -1,5 +1,4 @@
 // Content sourced from Aneesh's master resume (Dec 2026).
-// Anything still needing input is marked TODO(aneesh).
 
 export const profile = {
   name: "Aneesh Dalvi",
@@ -11,13 +10,12 @@ export const profile = {
   // Shown in the hero and above the contact email. Set to "" to hide it.
   availability: "Open to roles globally",
   email: "aneeshdalvi143@gmail.com",
-  // TODO(aneesh): host your resume PDF somewhere public (Google Drive share
-  // link, or commit it to /public) and put the URL here. The "View resume"
-  // button stays hidden until this is set — it won't render a dead link.
   resumeUrl: "",
   social: {
     github: "https://github.com/aneeshdalvi",
     linkedin: "https://www.linkedin.com/in/aneeshdalvi",
+    honors: "https://www.linkedin.com/in/aneeshdalvi/details/honors/",
+    recommendations: "https://www.linkedin.com/in/aneeshdalvi/details/recommendations/",
   },
 };
 
@@ -51,7 +49,7 @@ export const projects: Project[] = [
   {
     name: "Helix",
     description:
-      "I built Helix so teams could bring new markets into Walmart and Sam's Club allocation workflows by changing configuration instead of writing new pipelines.",
+      "I built Helix so teams at Walmart and Sam’s Club could add a new market by changing a configuration file. Previously, each market needed a new pipeline.",
     metric: { value: "50%", label: "less development time" },
     scene: "config",
     tech: ["Python", "Spark", "Airflow"],
@@ -60,7 +58,7 @@ export const projects: Project[] = [
   {
     name: "DataGate",
     description:
-      "I built a version history for financial data so teams could trace a change back to its source.",
+      "I built a version history so finance teams could trace each change back to its source. I added streaming support as DataGate grew from handling 5 MB files to 250 MB files.",
     metric: {
       value: "100%",
       label: "reduction in business-reported discrepancies",
@@ -72,7 +70,7 @@ export const projects: Project[] = [
   {
     name: "Serverless Spark ETL Redesign",
     description:
-      "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration. Execution is 50% faster, with about 20 hours of daily pipeline runtime eliminated.",
+      "I redesigned finance and supply chain pipelines with serverless Spark and GPU acceleration. They run 50% faster, saving about 20 hours of pipeline runtime each day.",
     metric: { value: "$750K", label: "saved every year" },
     scene: "parallel",
     tech: ["Spark", "GCP", "Dataproc", "BigQuery"],
@@ -81,7 +79,7 @@ export const projects: Project[] = [
   {
     name: "SLA Prediction & Data Quality",
     description:
-      "Two ML systems for pipeline reliability: a predictive model forecasting daily SLA misses, and an ARIMA-based detector surfacing outliers in daily sales data.",
+      "I led two machine learning projects to catch problems in daily reporting. One predicts which pipelines will miss their deadlines. The other flags unusual sales data using ARIMA.",
     metric: { value: "90%", label: "accuracy forecasting SLA misses" },
     scene: "forecast",
     tech: ["Python", "ARIMA", "Spark"],
@@ -113,7 +111,7 @@ export const experience: ExperienceEntry[] = [
     logo: "/logos/walmart.svg",
     period: "2026–Present",
     from: 2026,
-    to: 2027,
+    to: 2028,
     summary:
       "Architecting a multi-agent AI allocation platform for finance teams, and scaling DataGate's file processing from 5 MB to 250 MB per file with streaming support.",
   },
@@ -201,11 +199,35 @@ export const education: EducationEntry[] = [
   },
 ];
 
-export const about = [
-  "I’ve spent eight years building software. At Walmart, I built the pipelines behind financial reports for leadership. Now I design AI agents that help finance teams test how new rules shift costs across departments.",
-  "My MBA shapes how I compare designs. I weigh running costs, the risk of failure, and how soon teams can use what we build.",
-  "I want to lead data and AI teams, set technical direction, and mentor engineers to make those trade-offs with confidence.",
+export const about = {
+  headline:
+    "I build tools that help finance teams see what a decision will cost before they make it.",
+  background:
+    "I built pipelines for Walmart’s financial reports. Now I design AI agents that show how a new rule would shift costs across departments.",
+  approach:
+    "My MBA shapes how I evaluate a design. What will it cost to run? What happens if it fails? How soon can people use it?",
+  goal: "I aspire to lead engineering teams by connecting technical decisions to business goals and mentoring engineers to make those decisions with confidence.",
+};
+
+export const recognition = [
+  {
+    title: "Making a Difference Award (Walmart)",
+    date: "Dec 2025",
+  },
+  {
+    title: "Bravo Award, Engineering Excellence (Walmart)",
+    date: "Apr 2022",
+  },
 ];
+
+export const writing = {
+  label: "Image classification with transfer learning in PyTorch",
+  title:
+    "Tackling Multi-class Image Classification Problem with Transfer Learning using PyTorch",
+  outlet: "Walmart Global Tech",
+  date: "Feb 2021",
+  href: "https://medium.com/walmartglobaltech/tackling-multi-class-image-classification-problem-with-transfer-learning-using-pytorch-50150b215fb6",
+};
 
 export const skills = [
   { label: "Languages", items: "Python, Java, Scala, SQL" },
