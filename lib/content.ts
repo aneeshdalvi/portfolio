@@ -1,5 +1,6 @@
-// Content sourced from Aneesh's master resume (Dec 2026).
-// Anything still needing input is marked TODO(aneesh).
+// Content sourced from Aneesh's master resume (Dec 2026), plus facts already
+// public on LinkedIn. Anything still needing input is marked TODO(aneesh).
+// Do not add metrics, employers, or outcomes that those sources do not state.
 
 export const profile = {
   name: "Aneesh Dalvi",
@@ -21,13 +22,45 @@ export const profile = {
   },
 };
 
+// First-screen proof. Each figure is already stated on the resume/site.
+// `href` jumps to the matching project so a hiring manager can read the work.
+export const proof = [
+  {
+    value: "$750K",
+    label: "saved every year",
+    project: "Spark ETL redesign",
+    href: "#parallel",
+  },
+  {
+    value: "100%",
+    label: "fewer business-reported discrepancies",
+    project: "DataGate",
+    href: "#versions",
+  },
+  {
+    value: "50%",
+    label: "less development time",
+    project: "Helix",
+    href: "#config",
+  },
+  {
+    value: "Billions",
+    label: "of records processed a day",
+    project: "Finance pipelines",
+    href: "#career",
+  },
+] as const;
+
 // Which small drawing sits beside the project; see project-scene.tsx.
 export type Scene = "config" | "versions" | "parallel" | "forecast";
 
 export type Project = {
   name: string;
+  // One line a hiring manager can scan: the system and the job it does.
+  summary: string;
   description: string;
-  // Headline result, set large beside the project.
+  // Headline result, set large beside the project. Allocation Platform has
+  // none on the resume or LinkedIn — leave it unset rather than invent one.
   metric?: { value: string; label: string };
   scene?: Scene;
   tech: string[];
@@ -39,10 +72,11 @@ export type Project = {
   repoHref?: string;
 };
 
-// The FIRST entry renders as the full-width featured band.
+// Featured first, then the platforms a staff interviewer should see in one scroll.
 export const projects: Project[] = [
   {
     name: "Allocation Platform",
+    summary: "Multi-agent AI for allocation-engine changes",
     description:
       "A multi-agent AI chatbot for changes to Walmart's allocation engines. Finance teams ask what a change would do, see the simulated P&L, and get a pull request in the dbt ETL project.",
     tech: ["Python", "LangGraph", "LLMs", "dbt", "Spanner", "GCP"],
@@ -50,6 +84,7 @@ export const projects: Project[] = [
   },
   {
     name: "Helix",
+    summary: "Configuration-driven market onboarding",
     description:
       "I built Helix so teams could bring new markets into Walmart and Sam's Club allocation workflows by changing configuration instead of writing new pipelines.",
     metric: { value: "50%", label: "less development time" },
@@ -59,8 +94,9 @@ export const projects: Project[] = [
   },
   {
     name: "DataGate",
+    summary: "Version history for financial source data",
     description:
-      "I built a version history for financial data so teams could trace a change back to its source.",
+      "I built a version history for financial data so teams could trace a change back to its source. File processing later scaled from 5 MB to 250 MB per file, with streaming support.",
     metric: {
       value: "100%",
       label: "reduction in business-reported discrepancies",
@@ -71,6 +107,7 @@ export const projects: Project[] = [
   },
   {
     name: "Serverless Spark ETL Redesign",
+    summary: "Finance and supply-chain ETL on serverless Spark",
     description:
       "Re-architected finance and supply-chain ETL with serverless Spark and GPU acceleration. Execution is 50% faster, with about 20 hours of daily pipeline runtime eliminated.",
     metric: { value: "$750K", label: "saved every year" },
@@ -80,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     name: "SLA Prediction & Data Quality",
+    summary: "Forecast SLA misses and catch sales outliers",
     description:
       "Two ML systems for pipeline reliability: a predictive model forecasting daily SLA misses, and an ARIMA-based detector surfacing outliers in daily sales data.",
     metric: { value: "90%", label: "accuracy forecasting SLA misses" },
@@ -207,6 +245,31 @@ export const about = [
   "I want to lead data and AI teams, set technical direction, and mentor engineers to make those trade-offs with confidence.",
 ];
 
+// Public LinkedIn facts that the previous site left off the page.
+// Kept short so they support the staff read without becoming a badge wall.
+export const recognition = [
+  {
+    title: "Making a Difference Award",
+    detail: "Walmart Global Tech, Dec 2025",
+  },
+  {
+    title: "Bravo Award, Engineering Excellence",
+    detail: "Walmart Global Tech, Apr 2022",
+  },
+  {
+    title: "Mentored 11 e-commerce interns",
+    detail: "Walmart Ambassador, FY22",
+  },
+];
+
+export const writing = {
+  title:
+    "Tackling Multi-class Image Classification Problem with Transfer Learning using PyTorch",
+  outlet: "Walmart Global Tech",
+  date: "Feb 2021",
+  href: "https://medium.com/walmartglobaltech/tackling-multi-class-image-classification-problem-with-transfer-learning-using-pytorch-50150b215fb6",
+};
+
 export const skills = [
   { label: "Languages", items: "Python, Java, Scala, SQL" },
   {
@@ -227,13 +290,5 @@ export const skills = [
     label: "Leadership",
     items:
       "Cross-functional leadership, stakeholder partnerships, mentorship and team development",
-  },
-  {
-    label: "Marketing",
-    items: "Customer segmentation, product positioning, product adoption",
-  },
-  {
-    label: "Project management",
-    items: "Scope planning, risk management, cross-team coordination",
   },
 ];

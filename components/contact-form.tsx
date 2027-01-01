@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { debug } from "@/lib/debug";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -17,6 +18,7 @@ export function ContactForm({ formId }: { formId: string }) {
     const form = event.currentTarget;
     const body = new FormData(form);
     setStatus("submitting");
+    debug("contact-form", "submit", { formId });
     try {
       const res = await fetch(`https://formspree.io/f/${formId}`, {
         method: "POST",
@@ -24,8 +26,10 @@ export function ContactForm({ formId }: { formId: string }) {
         headers: { Accept: "application/json" },
       });
       if (res.ok) form.reset();
+      debug("contact-form", res.ok ? "sent" : "rejected", res.status);
       setStatus(res.ok ? "success" : "error");
-    } catch {
+    } catch (error) {
+      debug("contact-form", "network error", error);
       setStatus("error");
     }
   }

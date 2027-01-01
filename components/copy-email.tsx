@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { debug } from "@/lib/debug";
 
 const roll =
   "col-start-1 row-start-1 transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none";
@@ -23,8 +24,10 @@ export function CopyEmail({ email }: { email: string }) {
     clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(email);
+      debug("copy-email", "copied");
       setStatus("copied");
     } catch {
+      debug("copy-email", "clipboard blocked");
       setStatus("failed");
     }
     timer.current = setTimeout(() => setStatus("idle"), 2400);

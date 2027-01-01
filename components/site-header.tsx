@@ -1,11 +1,12 @@
 "use client";
 
-import { AboutPanel } from "@/components/about-panel";
 import { profile } from "@/lib/content";
+import { debug } from "@/lib/debug";
 import { useEffect, useState } from "react";
 
 const navLinks = [
   { href: "#projects", label: "Work" },
+  { href: "#about", label: "About" },
   { href: "#career", label: "Career" },
   { href: "#contact", label: "Contact" },
 ];
@@ -31,6 +32,12 @@ export function SiteHeader() {
           break;
         }
       }
+      // The contact band is shorter than the leftover page, so the last
+      // screen never puts #contact under the probe. Treat the bottom as Contact.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 8;
+      if (atBottom) current = "#contact";
       setActive(current);
     }
     function schedule() {
@@ -47,39 +54,26 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background">
+    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-sm">
       <div className="shell flex h-14 items-center justify-between gap-4">
         <a
           href="#top"
           aria-label={`${profile.name}, back to top`}
-          className="group py-2 text-lg font-bold tracking-tight sm:text-xl"
+          className="py-2 text-[0.95rem] font-semibold tracking-tight hover:text-primary sm:text-base"
+          onClick={() => debug("header", "back to top")}
         >
-          {/* Reads "AD" beside the hero, then the box stretches as each initial
-              unfolds into its name once the hero's name has scrolled away. */}
-          <span
-            aria-hidden="true"
-            className="flex rounded-md bg-primary px-2 py-1 leading-snug text-primary-foreground transition-colors group-hover:bg-foreground sm:px-2.5"
-          >
-            {profile.name.split(" ").map((word) => (
-              <span key={word} className="header-word flex">
-                {word[0]}
-                <span className="header-rest">{word.slice(1)}</span>
-              </span>
-            ))}
-          </span>
+          {profile.name}
         </a>
-        <nav className="flex gap-3 sm:gap-8">
-          <AboutPanel linkClassName={navLink} />
+        <nav className="flex gap-2.5 sm:gap-7" aria-label="Primary">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               aria-current={active === link.href ? "location" : undefined}
               className={`${navLink} ${
-                active === link.href
-                  ? "text-primary underline decoration-2"
-                  : ""
+                active === link.href ? "text-primary underline decoration-2" : ""
               }`}
+              onClick={() => debug("header", "nav", link.href)}
             >
               {link.label}
             </a>

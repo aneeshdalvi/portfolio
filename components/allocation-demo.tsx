@@ -1,9 +1,9 @@
 "use client";
 
-import { PageSpotlight } from "@/components/page-spotlight";
 import { ArrowDown, GitPullRequest } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/content";
+import { debug } from "@/lib/debug";
 import styles from "./allocation-demo.module.css";
 
 // Scripted example in thousands of dollars. Neither the data nor the diff
@@ -105,6 +105,7 @@ function useStoryProgress() {
   }, []);
 
   function jump(index: number) {
+    debug("allocation", "jump chapter", index);
     const container = track.current!;
     const panel = stage.current!;
     const target = jumpTargets[index];
@@ -155,14 +156,13 @@ export function AllocationDemo({ project }: { project: Project }) {
 
   return (
     <div ref={track} className={styles.track} data-pinned={pinned}>
-      <div ref={stage} className={`isolate ${styles.stage}`}>
-        <PageSpotlight />
+      <div ref={stage} className={styles.stage}>
         <div className={`shell ${styles.layout}`}>
           <div className={styles.copy}>
-            <h2 className="flex items-center gap-2.5 text-base font-semibold tracking-tight lg:text-xl">
+            <p className="flex items-center gap-2.5 text-base font-semibold tracking-tight lg:text-xl">
               <span className="size-3 rounded-xs bg-primary" />
               {project.name}
-            </h2>
+            </p>
             <div className="grid" aria-live="polite" aria-atomic="true">
               {titles.map((title, i) => (
                 <div
@@ -311,11 +311,11 @@ export function AllocationDemo({ project }: { project: Project }) {
               </div>
             </div>
             <a
-              href="#more-work"
-              aria-label="Skip to more work"
+              href="#career"
+              aria-label="Skip to career"
               className="inline-flex shrink-0 items-center gap-1 py-3 text-sm hover:text-primary"
             >
-              {chapter === 2 ? "More" : "Skip"} <ArrowDown size={15} />
+              {chapter === 2 ? "Career" : "Skip"} <ArrowDown size={15} />
             </a>
           </div>
         </div>

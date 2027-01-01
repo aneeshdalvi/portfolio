@@ -1,111 +1,117 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import type { CSSProperties } from "react";
-import { HeroPortrait } from "@/components/hero-portrait";
-import { PageSpotlight } from "@/components/page-spotlight";
-import { profile } from "@/lib/content";
-import { Highlights } from "@/components/highlights";
+import { profile, proof } from "@/lib/content";
 
-const greeting = "Hi, I’m";
-const pause = 3;
-
-function TypedText({ text, start = 0 }: { text: string; start?: number }) {
-  return (
-    <span aria-hidden="true">
-      {Array.from(text).map((letter, index, letters) =>
-        letter === " " ? (
-          " "
-        ) : (
-          <span
-            key={index}
-            className="name-letter"
-            style={
-              {
-                "--index": start + index,
-                "--beats":
-                  index === letters.length - 1
-                    ? pause
-                    : letters[index + 1] === " "
-                      ? 2
-                      : 1,
-              } as CSSProperties
-            }
-          >
-            {letter}
-          </span>
-        ),
-      )}
-    </span>
-  );
-}
-
+// First screen: level, employer, domain, and named outcomes. No typing delay.
 export function Hero() {
-  // Fills the first screen, so the next section doesn't peek in below.
   return (
-    <section
-      id="top"
-      aria-label="Introduction"
-      className="flex min-h-[calc(100svh-3.5rem)] flex-col"
-    >
-      <div className="relative isolate flex grow flex-col justify-center">
-        <PageSpotlight />
-        <div className="shell hero-layout">
-          <HeroPortrait name={profile.name} />
-          <div className="hero-identity">
-            {profile.availability && (
-              <p className="mb-4 flex items-center gap-2 text-sm font-medium md:mb-8 md:text-base">
-                <span
-                  aria-hidden="true"
-                  className="size-2 rounded-full bg-available ring-4 ring-available/10"
-                />
-                {profile.availability}
-              </p>
-            )}
-            <p className="mb-2 text-xl leading-none font-medium tracking-tight md:mb-3 md:text-[min(2.25vw,1.875rem)]">
-              <span className="sr-only">{greeting}</span>
-              <TypedText text={greeting} />
-            </p>
-            <h1
-              aria-label={profile.name}
-              className="intro-name font-bold tracking-[-0.06em]"
-            >
-              <TypedText
-                text={profile.name + "."}
-                start={greeting.length + pause - 1}
+    <section id="top" aria-label="Introduction" className="border-b">
+      <div className="shell grid items-end gap-8 py-8 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-14 md:py-16 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div>
+          {profile.availability && (
+            <p className="mb-4 flex items-center gap-2 text-sm font-medium md:mb-5">
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-available"
               />
-            </h1>
+              {profile.availability}
+            </p>
+          )}
+          <div className="flex items-start justify-between gap-4 md:block">
+            <div>
+              <p className="text-base font-semibold tracking-tight md:text-lg">
+                {profile.role}
+                <span className="font-medium text-muted-foreground">
+                  {" "}
+                  at {profile.company.name}
+                </span>
+              </p>
+              <h1 className="display mt-3 text-[clamp(2.4rem,8vw,5.4rem)]">
+                {profile.name}
+              </h1>
+            </div>
+            {/* Small portrait on phones so the proof row stays in the first screen. */}
+            <div className="relative w-[4.75rem] shrink-0 md:hidden">
+              <Image
+                src="/aneesh.jpg"
+                alt={`Portrait of ${profile.name}`}
+                width={576}
+                height={720}
+                preload
+                sizes="76px"
+                className="aspect-[4/5] w-full rounded-sm object-cover object-[50%_18%]"
+              />
+            </div>
           </div>
-          <div className="hero-details">
-            <p className="flex items-center gap-2.5 text-lg leading-snug font-semibold tracking-tight lg:text-2xl">
-              <Image src={profile.company.logo} alt="" width={28} height={28} />
-              <span>
-                {profile.role} at {profile.company.name}
-              </span>
-            </p>
-            <p className="mt-4 max-w-[42ch] text-lg leading-snug text-pretty text-muted-foreground lg:text-2xl">
-              {profile.tagline}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 font-medium lg:mt-9">
+          <p className="mt-4 max-w-[38ch] text-lg leading-snug text-pretty text-muted-foreground md:mt-5 md:text-xl">
+            {profile.tagline}
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">{profile.location}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-medium md:mt-7">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-3 rounded-lg bg-primary px-5 py-3.5 text-white transition-colors hover:bg-foreground"
+            >
+              See the work <ArrowDown size={18} />
+            </a>
+            {profile.resumeUrl ? (
               <a
-                href="#projects"
-                className="inline-flex items-center gap-4 rounded-lg bg-primary px-5 py-3.5 text-white transition-colors hover:bg-foreground"
-              >
-                See the work <ArrowDown size={18} />
-              </a>
-              <a
-                href={profile.resumeUrl || profile.social.linkedin}
+                href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 py-3 hover:text-primary"
               >
-                {profile.resumeUrl ? "View résumé" : "LinkedIn"}{" "}
-                <ArrowUpRight size={17} />
+                View résumé <ArrowUpRight size={17} />
               </a>
-            </div>
+            ) : (
+              <a
+                href={profile.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 py-3 hover:text-primary"
+              >
+                LinkedIn <ArrowUpRight size={17} />
+              </a>
+            )}
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-1.5 py-3 hover:text-primary"
+            >
+              Email
+            </a>
           </div>
         </div>
+        <div className="relative hidden md:mx-0 md:block md:w-full">
+          <Image
+            src="/aneesh.jpg"
+            alt={`Portrait of ${profile.name}`}
+            width={576}
+            height={720}
+            preload
+            sizes="18rem"
+            className="aspect-[4/5] w-full rounded-sm object-cover object-[50%_18%]"
+          />
+        </div>
       </div>
-      <Highlights />
+
+      {/* Named proof so the figures are not orphan claims. */}
+      <div className="border-t">
+        <div className="shell grid grid-cols-2 gap-x-6 gap-y-6 py-6 md:grid-cols-4 md:gap-8 md:py-8">
+          {proof.map((item) => (
+            <a key={item.href} href={item.href} className="group block">
+              <span className="block text-[clamp(1.7rem,4vw,2.6rem)] leading-none font-semibold tracking-[-0.04em] text-primary">
+                {item.value}
+              </span>
+              <span className="mt-2 block text-sm leading-snug font-medium">
+                {item.label}
+              </span>
+              <span className="mt-1 block text-sm text-muted-foreground group-hover:text-primary">
+                {item.project}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

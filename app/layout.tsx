@@ -54,6 +54,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           hydrates, which otherwise logs a false-positive mismatch in dev.
           Only suppresses this one element's attributes, not its children. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {/* Keyboard users can jump the sticky header. */}
+        <a
+          href="#projects"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-background focus:px-3 focus:py-2"
+        >
+          Skip to content
+        </a>
         {children}
         <Analytics />
       </body>

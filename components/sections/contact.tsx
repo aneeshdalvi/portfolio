@@ -1,4 +1,3 @@
-import { PageSpotlight } from "@/components/page-spotlight";
 import { ContactForm } from "@/components/contact-form";
 import { CopyEmail } from "@/components/copy-email";
 import { profile } from "@/lib/content";
@@ -10,7 +9,7 @@ const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
 // Static rather than `new Date().getFullYear()`: Next's Cache Components
 // reject non-deterministic reads during prerender. Bump yearly.
-const YEAR = 2026;
+const YEAR = 2027;
 
 const socialLinks = [
   {
@@ -27,9 +26,11 @@ const socialLinks = [
 
 export function Contact() {
   return (
-    <footer id="contact" className="contact-band relative isolate dark bg-background text-foreground">
-        <PageSpotlight />
-      <div className="shell pt-16 lg:pt-28">
+    <footer
+      id="contact"
+      className="contact-band dark bg-background text-foreground"
+    >
+      <div className="shell pt-16 lg:pt-24">
         {profile.availability && (
           <p className="mb-4 flex items-center gap-2.5 text-lg font-medium">
             <span
@@ -44,15 +45,16 @@ export function Contact() {
         </h2>
         <a
           href={`mailto:${profile.email}`}
-          className="contact-expand display mt-6 block w-fit max-w-full text-[clamp(1.25rem,5.6vw,5.25rem)] leading-tight break-words underline decoration-1 underline-offset-[0.18em] hover:decoration-4"
+          className="display mt-6 block w-fit max-w-full text-[clamp(1.25rem,5.6vw,4.4rem)] leading-tight break-words underline decoration-1 underline-offset-[0.18em] hover:decoration-4"
         >
           {profile.email}
         </a>
         <CopyEmail email={profile.email} />
 
+        {/* Form stays off until a real Formspree id exists. */}
         {FORMSPREE_ID && <ContactForm formId={FORMSPREE_ID} />}
 
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-6 lg:mt-28">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t py-6 lg:mt-24">
           <p className="text-muted-foreground">
             © {YEAR} {profile.name}, {profile.location}
           </p>
