@@ -1,7 +1,7 @@
-import { PageSpotlight } from "@/components/page-spotlight";
+import { Download } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { education, experience } from "@/lib/content";
+import { education, experience, profile } from "@/lib/content";
 
 const entries = [...experience, ...education];
 const FIRST = Math.min(...entries.map((entry) => entry.from));
@@ -29,10 +29,14 @@ function Entry({
   children: React.ReactNode;
 }) {
   return (
-    <li className="border-t border-foreground/20 py-6">
+    <li className="border-t py-6">
       <div className="flex flex-wrap justify-between gap-x-6">
-        <h4 className="text-lg font-semibold">{title}</h4>
-        <p className="text-muted-foreground tabular-nums">{period}</p>
+        <h4 className="text-lg font-semibold tracking-tight sm:text-xl">
+          {title}
+        </h4>
+        <p className="text-sm leading-7 text-muted-foreground tabular-nums">
+          {period}
+        </p>
       </div>
       {children}
     </li>
@@ -41,12 +45,22 @@ function Entry({
 
 export function Career() {
   return (
-    <section id="career" className="relative isolate bg-secondary">
-        <PageSpotlight />
-      <div className="shell py-16 lg:py-24">
-        <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
-          Career &amp; education
-        </h2>
+    <section id="career" className="border-t bg-card">
+      <div className="shell pt-14 pb-10 lg:pt-24 lg:pb-16">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+            Career &amp; education<span className="text-primary">.</span>
+          </h2>
+          {profile.resumeUrl && (
+            <a
+              href={profile.resumeUrl}
+              download
+              className="inline-flex items-center gap-2 py-3 font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Download résumé <Download size={18} />
+            </a>
+          )}
+        </div>
 
         {/* Hidden from screen readers: the lists below carry the same facts. */}
         <div
@@ -116,12 +130,12 @@ export function Career() {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-24">
+        <div className="mt-8 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
           <div>
             <h3 className="text-2xl font-semibold tracking-tight">
               Experience
             </h3>
-            <ol className="career-path mt-6">
+            <ol className="career-path mt-5 [&>li:first-child_h4]:text-primary">
               {experience.map((entry) => (
                 <Entry
                   key={entry.period}
@@ -149,15 +163,14 @@ export function Career() {
           </div>
           <div>
             <h3 className="text-2xl font-semibold tracking-tight">Education</h3>
-            <ol className="mt-6">
+            <ol className="mt-5">
               {education.map((entry) => (
                 <Entry
                   key={entry.period}
                   title={entry.degree}
                   period={entry.period}
                 >
-                  <p>{entry.field}</p>
-                  <p className="mt-3 flex items-center gap-2 text-muted-foreground">
+                  <p className="mt-1 flex items-center gap-2">
                     <Image
                       src={entry.logo}
                       alt=""
@@ -167,8 +180,13 @@ export function Career() {
                     />
                     {entry.institution}
                   </p>
+                  <p className="mt-3 text-pretty text-muted-foreground">
+                    {entry.field}
+                  </p>
                   {entry.detail && (
-                    <p className="text-muted-foreground">{entry.detail}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {entry.detail}
+                    </p>
                   )}
                 </Entry>
               ))}

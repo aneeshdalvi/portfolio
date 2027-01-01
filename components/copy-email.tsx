@@ -31,7 +31,7 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <div className="mt-10 flex flex-wrap items-center gap-4">
+    <div className="mt-8 flex flex-wrap items-center gap-4">
       <button
         type="button"
         onClick={copy}

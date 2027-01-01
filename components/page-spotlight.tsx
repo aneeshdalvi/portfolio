@@ -65,13 +65,13 @@ export function PageSpotlight() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      <div className={`${dots} bg-[radial-gradient(currentColor_1.2px,transparent_1.3px)] opacity-[.14]`} />
+      <div className={`${dots} bg-[radial-gradient(currentColor_1px,transparent_1.2px)] opacity-[.08]`} />
       <div
         ref={ref}
         className="absolute -top-60 -left-60 size-120 text-primary opacity-0 transition-opacity duration-300 data-lit:opacity-100 motion-reduce:hidden dark:text-[#91aaff]"
       >
         <div className="absolute inset-0 bg-[radial-gradient(closest-side,currentColor,transparent)] opacity-10" />
-        <div className={`${dots} bg-[radial-gradient(currentColor_1.8px,transparent_1.9px)] [background-position:var(--grid-x)_var(--grid-y)] [mask-image:radial-gradient(closest-side,black,transparent)]`} />
+        <div className={`${dots} bg-[radial-gradient(currentColor_1.5px,transparent_1.7px)] opacity-60 [background-position:var(--grid-x)_var(--grid-y)] [mask-image:radial-gradient(closest-side,black,transparent)]`} />
       </div>
     </div>
   );
